@@ -27289,7 +27289,8 @@
       "ontology",
       "deep-learning",
       "explainable-ai",
-      "differentiable-reasoning"
+      "differentiable-reasoning",
+      "lean"
     ],
     "faq": [
       {
@@ -27549,7 +27550,8 @@
       "abduction",
       "formal-logic",
       "symbolic-ai",
-      "reasoning"
+      "reasoning",
+      "lean"
     ]
   },
   {
@@ -27623,7 +27625,8 @@
       "symbolic-ai",
       "ontology",
       "deductive-reasoning",
-      "knowledge-representation"
+      "knowledge-representation",
+      "lean"
     ]
   },
   {
@@ -32116,6 +32119,83 @@
         "type": "Research Paper",
         "label": "A fast quantum mechanical algorithm for database search",
         "url": "https://arxiv.org/abs/quant-ph/9605043"
+      }
+    ]
+  },
+  {
+    "slug": "lean",
+    "name": "Lean",
+    "aliases": ["Lean 4", "Lean Theorem Prover", "Lean定理証明支援系"],
+    "tagline": "数学の証明やプログラムの正しさを機械的に検証できる、定理証明支援系を兼ねた関数型プログラミング言語",
+    "category": "技術",
+    "tags": ["推論", "知識", "定理証明"],
+    "plainSummary": "数学の証明をプログラムのように書き、コンピュータに正しいかどうかを一歩ずつ確かめさせるための言語。AIに数学の証明を書かせる研究でも使われている。",
+    "summary": "Lean(Lean 4)は、依存型理論に基づく定理証明支援系であり、汎用の関数型プログラミング言語でもあるソフトウェア。\n数学の定義・定理・証明をLeanのコードとして記述すると、型検査によって証明の各ステップが論理的に正しいかを機械的に検証できる。証明は自動化された推論手続き(タクティク)を組み合わせて書くことができ、人間とコンピュータが対話しながら証明を組み立てる。\nコミュニティによる数学ライブラリMathlibには、代数・解析・位相・数論など幅広い分野の定義と定理が形式化されており、数学者による研究成果の形式検証にも使われている。\nAI分野では、LLMが生成した証明の正しさをLeanで自動検証できることから、数学的に推論するAIの学習・評価環境として注目されている。生成した証明が検証を通るかどうかを報酬として強化学習に使う手法や、Leanで書かれた定理を集めたベンチマークが用いられている。",
+    "history": "2013年、Microsoft ResearchのLeonardo de MouraがLeanの開発を始めた。\n2017年、Lean 3がリリースされ、コミュニティによる数学ライブラリmathlibの開発が始まった。\n2021年、言語処理系の大部分をLean自身で書き直したLean 4が発表され、2023年にはmathlibのLean 4への移植が完了した。同年、開発を担う非営利組織Lean FROが設立された。\n2022年、数学者Peter Scholzeが提起した凝縮数学の定理をLeanで形式化するLiquid Tensor Experimentが完了した。\n2024年、Google DeepMindがLeanを用いて国際数学オリンピックの問題を解くAlphaProofを発表し、銀メダル相当の成績を収めた。",
+    "codeExamples": [
+      {
+        "title": "自然数の加法の交換法則を証明する",
+        "language": "lean",
+        "code": "theorem my_add_comm (a b : Nat) : a + b = b + a := by\n  exact Nat.add_comm a b"
+      },
+      {
+        "title": "関数を定義して実行する",
+        "language": "lean",
+        "code": "def double (n : Nat) : Nat := 2 * n\n\n#eval double 21  -- 42"
+      }
+    ],
+    "advantages": [
+      "証明が型検査によって機械的に検証されるため、人間の査読では見落とされる誤りを検出できる",
+      "Mathlibに多くの数学的な定義・定理が蓄積されており、既存の結果を再利用して証明を書ける",
+      "LLMが生成した証明の正誤を自動判定でき、AIの数学的推論の学習・評価に使える"
+    ],
+    "disadvantages": [
+      "数学の証明を形式化するには、紙の証明より多くの記述と専門的な知識が必要になる",
+      "Lean 3とLean 4の間に互換性がなく、Lean 3向けのコードや資料はそのまま使えない"
+    ],
+    "comparisons": [
+      {
+        "slug": "formal-logic",
+        "note": "形式論理が推論を記号と規則で扱う論理学の体系であるのに対し、Leanはその考え方を基に、証明をコンピュータ上で記述・検証するためのソフトウェア"
+      }
+    ],
+    "relatedTerms": [
+      "formal-logic",
+      "deductive-reasoning",
+      "neuro-symbolic-ai",
+      "symbolic-ai",
+      "reasoning-model"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "Lean",
+        "url": "https://lean-lang.org/"
+      },
+      {
+        "type": "GitHub",
+        "label": "leanprover/lean4",
+        "url": "https://github.com/leanprover/lean4"
+      },
+      {
+        "type": "GitHub",
+        "label": "leanprover-community/mathlib4",
+        "url": "https://github.com/leanprover-community/mathlib4"
+      },
+      {
+        "type": "Research Paper",
+        "label": "The Lean 4 Theorem Prover and Programming Language",
+        "url": "https://doi.org/10.1007/978-3-030-79876-5_37"
+      },
+      {
+        "type": "Research Paper",
+        "label": "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models",
+        "url": "https://arxiv.org/abs/2306.15626"
+      },
+      {
+        "type": "Blog",
+        "label": "AI achieves silver-medal standard solving International Mathematical Olympiad problems - Google DeepMind",
+        "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/"
       }
     ]
   }
