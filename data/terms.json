@@ -5949,7 +5949,8 @@
       "longcat",
       "kimi",
       "glm",
-      "laguna"
+      "laguna",
+      "deepseek-prover"
     ],
     "faq": [
       {
@@ -17734,7 +17735,8 @@
       "monte-carlo-tree-search",
       "reinforcement-learning",
       "q-learning",
-      "deep-learning"
+      "deep-learning",
+      "alphaproof"
     ],
     "faq": [
       {
@@ -24078,7 +24080,12 @@
         "note": "サイドチャネル攻撃で得られる処理時間などの情報は、メンバーシップ推論攻撃における会員/非会員の判別材料として利用されることがある"
       }
     ],
-    "relatedTerms": ["model-extraction", "membership-inference"],
+    "relatedTerms": [
+      "model-extraction",
+      "membership-inference",
+      "post-quantum-cryptography",
+      "aes"
+    ],
     "faq": [
       {
         "question": "機械学習モデルに対するサイドチャネル攻撃の例は？",
@@ -26371,7 +26378,7 @@
     "aliases": ["Homomorphic Encryption", "準同型暗号"],
     "tagline": "データを暗号化したまま計算し、復号後に平文で計算した場合と同じ結果を得られる暗号方式",
     "category": "技術",
-    "tags": ["プライバシー", "セキュリティ"],
+    "tags": ["プライバシー", "セキュリティ", "暗号"],
     "plainSummary": "データを暗号化したまま計算できる技術。計算結果を復号すると、元のデータで計算したのと同じ答えになる。",
     "summary": "同型暗号(Homomorphic Encryption)とは、データを暗号化した状態のまま加算や乗算などの演算ができ、その暗号化されたままの計算結果を復号すると、平文のまま計算した場合と同じ結果が得られる暗号方式。\n加算のみ、あるいは乗算のみといった限定的な演算のみ可能な部分準同型暗号と、任意の演算を組み合わせられる完全準同型暗号(Fully Homomorphic Encryption, FHE)に分類される。\n機械学習の文脈では、機密性の高いデータをクラウド上のモデルに送信して推論させる際、データを復号せずに計算できるため、プライバシーを保護しながらAIサービスを利用する手段として研究されている。",
     "history": "1978年、RivestらがRSA暗号の考案とあわせて、暗号化したまま演算するという「準同型暗号」の概念を提唱。\n2009年、Craig Gentryが博士論文で初めて実用可能な完全準同型暗号(FHE)の構成法を発表し、任意の演算を暗号化したまま行える方式を実現した。",
@@ -26396,7 +26403,9 @@
     "relatedTerms": [
       "differential-privacy",
       "privacy-preserving-learning",
-      "responsible-ai"
+      "responsible-ai",
+      "post-quantum-cryptography",
+      "lattice-based-cryptography"
     ],
     "references": [
       {
@@ -27235,7 +27244,8 @@
       "machine-learning",
       "deductive-reasoning",
       "formal-logic",
-      "knowledge-representation"
+      "knowledge-representation",
+      "automated-theorem-proving"
     ],
     "faq": [
       {
@@ -27282,7 +27292,9 @@
       "ontology",
       "deep-learning",
       "explainable-ai",
-      "differentiable-reasoning"
+      "differentiable-reasoning",
+      "lean",
+      "alphageometry"
     ],
     "faq": [
       {
@@ -27542,7 +27554,8 @@
       "abduction",
       "formal-logic",
       "symbolic-ai",
-      "reasoning"
+      "reasoning",
+      "lean"
     ]
   },
   {
@@ -27616,7 +27629,10 @@
       "symbolic-ai",
       "ontology",
       "deductive-reasoning",
-      "knowledge-representation"
+      "knowledge-representation",
+      "lean",
+      "automated-theorem-proving",
+      "curry-howard-correspondence"
     ]
   },
   {
@@ -31535,5 +31551,1118 @@
         "url": "https://ghuntley.com/ralph/"
       }
     ]
+  },
+  {
+    "slug": "post-quantum-cryptography",
+    "name": "耐量子暗号",
+    "aliases": [
+      "PQC",
+      "Post-Quantum Cryptography",
+      "ポスト量子暗号",
+      "量子耐性暗号"
+    ],
+    "tagline": "大規模な量子コンピュータが実用化されても安全性を保てるよう設計された、従来型コンピュータ上で動く公開鍵暗号",
+    "category": "技術",
+    "tags": ["セキュリティ", "暗号"],
+    "plainSummary": "将来の量子コンピュータでも解読されにくいように作られた新しい暗号。今あるパソコンやスマートフォンでそのまま使える。",
+    "summary": "耐量子暗号(Post-Quantum Cryptography, PQC)とは、大規模な量子コンピュータが実現しても解読されないことを目指して設計された暗号方式の総称で、主に公開鍵暗号(鍵交換・鍵カプセル化とデジタル署名)を対象とする。\n現在広く使われているRSA暗号や楕円曲線暗号は、素因数分解や離散対数問題が古典コンピュータでは現実的な時間で解けないことを安全性の根拠としているが、量子コンピュータ上で動くShorのアルゴリズムを使うとこれらの問題を多項式時間で解けることが知られている。\n耐量子暗号は、格子問題・ハッシュ関数・符号理論・多変数多項式などに基づき、量子コンピュータでも多項式時間で解く方法が知られていない数学的問題を安全性の根拠とする。\n量子力学の性質そのものを使って鍵を共有する量子鍵配送(QKD)とは異なり、既存のコンピュータとネットワーク上でソフトウェアとして実装できる点が特徴。\n暗号化された通信を今のうちに収集しておき、将来量子コンピュータで解読する「Harvest Now, Decrypt Later」型の攻撃が懸念されているため、量子コンピュータの実用化を待たずに移行を進める動きが広がっている。",
+    "background": "Shorのアルゴリズムにより、量子コンピュータがRSA暗号や楕円曲線暗号を破れることは1990年代から理論的に知られていた。\n共通鍵暗号やハッシュ関数については、Groverのアルゴリズムによって総当たり探索が高速化されるものの、鍵長や出力長を大きくすることで対処できるとされる。\nそのため、量子コンピュータの影響が特に大きい公開鍵暗号を置き換える方式として、耐量子暗号の研究と標準化が進められてきた。",
+    "history": "1994年、Peter Shorが量子コンピュータで素因数分解と離散対数問題を多項式時間で解くアルゴリズムを発表し、公開鍵暗号への脅威が認識された。\n2006年、耐量子暗号を扱う国際会議PQCryptoが初めて開催された。\n2016年、米国国立標準技術研究所(NIST)が耐量子暗号の標準化プロジェクトで公募を開始した。\n2022年、NISTが鍵カプセル化方式としてCRYSTALS-Kyber、署名方式としてCRYSTALS-Dilithium・FALCON・SPHINCS+を標準化対象に選定した。同年、候補の1つだった同種写像ベースのSIKEについて、古典コンピュータで短時間に秘密鍵を復元する攻撃が発表された。\n2024年、NISTがML-KEM(FIPS 203)・ML-DSA(FIPS 204)・SLH-DSA(FIPS 205)を正式な標準として公開した。",
+    "architecture": "主な方式は安全性の根拠となる数学的問題によって分類される。\n格子ベース暗号: 格子上の最短ベクトル問題やLWE(Learning With Errors)問題を根拠とする。ML-KEM・ML-DSAが該当し、性能と鍵サイズのバランスがよい。\nハッシュベース署名: ハッシュ関数の安全性のみを根拠とする。SLH-DSAが該当し、安全性の前提が少ない反面、署名サイズが大きい。\n符号ベース暗号: 誤り訂正符号の復号問題を根拠とする。Classic McElieceやHQCが該当する。\n多変数多項式暗号: 多変数の連立二次方程式を解く問題の困難性を根拠とする。",
+    "advantages": [
+      "既存のコンピュータやネットワーク機器上でソフトウェアとして実装でき、専用の量子通信設備を必要としない",
+      "NISTによる標準化が進んでおり、TLSやSSHなど既存のプロトコルへの組み込みが始まっている",
+      "従来の暗号と組み合わせるハイブリッド方式を採ることで、移行期の安全性を確保しやすい"
+    ],
+    "disadvantages": [
+      "多くの方式で、公開鍵・暗号文・署名のサイズがRSA暗号や楕円曲線暗号より大きくなる",
+      "登場から日の浅い方式が多く、SIKEのように標準化候補に選ばれた後で解読法の見つかった例もある",
+      "既存システムの暗号を洗い出して置き換える移行作業に、大きなコストと時間がかかる"
+    ],
+    "comparisons": [
+      {
+        "slug": "homomorphic-encryption",
+        "note": "同型暗号が暗号化したまま計算できる機能を提供する方式なのに対し、耐量子暗号は量子コンピュータによる解読への耐性を目的とする。現在の主要な完全準同型暗号は格子問題に基づくため、耐量子性も備えるとされる"
+      },
+      {
+        "slug": "quantum-key-distribution",
+        "note": "量子鍵配送が量子力学の性質を使い専用設備で鍵を共有するのに対し、耐量子暗号は既存のコンピュータとネットワーク上でソフトウェアとして動作する"
+      }
+    ],
+    "relatedTerms": [
+      "homomorphic-encryption",
+      "side-channel-attack",
+      "lattice-based-cryptography",
+      "hash-based-signature",
+      "code-based-cryptography",
+      "multivariate-cryptography",
+      "ml-kem",
+      "ml-dsa",
+      "slh-dsa",
+      "rsa-cryptography",
+      "elliptic-curve-cryptography",
+      "shor-algorithm",
+      "grover-algorithm",
+      "quantum-key-distribution"
+    ],
+    "faq": [
+      {
+        "question": "量子コンピュータはすでに今の暗号を破れるのか？",
+        "answer": "現時点では、RSA暗号や楕円曲線暗号を実用的な鍵長で解読できる規模の量子コンピュータは実現していない。ただし、収集した暗号文を将来解読される恐れがあるため、長期間の秘匿が必要なデータから移行を進めることが推奨されている。"
+      },
+      {
+        "question": "AESなどの共通鍵暗号も置き換えが必要か？",
+        "answer": "共通鍵暗号はGroverのアルゴリズムによって総当たり探索が高速化されるが、鍵長を256ビットにするなどの対策で安全性を保てるとされ、公開鍵暗号ほど抜本的な置き換えは必要ないと考えられている。"
+      }
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "Post-Quantum Cryptography - NIST CSRC",
+        "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+      },
+      {
+        "type": "Specification",
+        "label": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "type": "Specification",
+        "label": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/204/final"
+      },
+      {
+        "type": "Specification",
+        "label": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/205/final"
+      },
+      {
+        "type": "Research Paper",
+        "label": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+        "url": "https://arxiv.org/abs/quant-ph/9508027"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "lattice-based-cryptography",
+    "name": "格子暗号",
+    "aliases": ["Lattice-based Cryptography", "格子ベース暗号"],
+    "tagline": "高次元の格子上の問題が解きにくいことを安全性の根拠とする暗号方式の総称",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "点が規則正しく並んだ高次元の空間で、ある点に最も近い点を探すような難しい問題を利用した暗号。量子コンピュータでも解きにくいと考えられている。",
+    "summary": "格子暗号とは、格子(多次元空間で点が規則的に並んだ集合)に関する計算問題の困難性を安全性の根拠とする暗号方式の総称。\n代表的な問題として、格子上で原点に最も近い点を探す最短ベクトル問題(SVP)や、ノイズを加えた連立一次方程式から秘密を求めるLWE(Learning With Errors)問題がある。\nこれらの問題は量子コンピュータでも多項式時間で解く方法が知られていないため、耐量子暗号の有力な候補とされ、NISTが標準化したML-KEMとML-DSAはいずれも格子暗号に属する。\n鍵カプセル化・署名だけでなく、暗号化したまま計算できる完全準同型暗号の多くも格子問題に基づいて構成されている。",
+    "history": "1996年、Miklós Ajtaiが格子問題の最悪時の困難性と平均時の困難性を結び付ける結果を発表し、格子を暗号に用いる理論的な基盤を示した。\n同時期にHoffstein・Pipher・SilvermanがNTRU暗号を考案した。\n2005年、Oded RegevがLWE問題とそれに基づく公開鍵暗号を発表した。\n2024年、Module-LWE問題などに基づくML-KEM(FIPS 203)とML-DSA(FIPS 204)がNISTの標準として公開された。",
+    "advantages": [
+      "量子コンピュータに対しても安全と考えられている",
+      "耐量子暗号の中では鍵・暗号文・署名のサイズと処理速度のバランスがよい",
+      "鍵交換・署名・完全準同型暗号など、多様な暗号機能を構成できる"
+    ],
+    "disadvantages": [
+      "RSA暗号や楕円曲線暗号に比べると、公開鍵や暗号文のサイズは大きい",
+      "安全なパラメータの選び方が攻撃手法の研究に左右され、評価が複雑になる"
+    ],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "ml-kem",
+      "ml-dsa",
+      "homomorphic-encryption"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "On Lattices, Learning with Errors, Random Linear Codes, and Cryptography",
+        "url": "https://dl.acm.org/doi/10.1145/1060590.1060603"
+      }
+    ]
+  },
+  {
+    "slug": "hash-based-signature",
+    "name": "ハッシュベース署名",
+    "aliases": ["Hash-based Signature", "ハッシュベース署名方式"],
+    "tagline": "ハッシュ関数の安全性だけを根拠に構成されるデジタル署名方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "ハッシュ関数という基本的な部品だけで作る電子署名。仕組みの前提が少ないため、量子コンピュータに対しても安全性を見積もりやすい。",
+    "summary": "ハッシュベース署名とは、ハッシュ関数の一方向性や衝突困難性だけを安全性の根拠とするデジタル署名方式。\n1つの鍵で1回だけ署名できるワンタイム署名を基本部品とし、多数のワンタイム署名の公開鍵をMerkle木(ハッシュ木)でまとめることで、1つの公開鍵で多数の署名を発行できるようにする。\n使用済みのワンタイム鍵を記録する必要があるステートフル方式(XMSS・LMS)と、状態管理を不要にしたステートレス方式(SPHINCS+を標準化したSLH-DSA)がある。\n数論的な問題に依存しないため、量子コンピュータの影響はハッシュ関数に対するGroverのアルゴリズム程度に限られ、安全性の前提が最も保守的な耐量子署名とされる。",
+    "history": "1979年、Leslie Lamportがハッシュ関数を用いたワンタイム署名を提案し、同時期にRalph MerkleがMerkle木を用いて多数の署名を扱う構成を考案した。\n2018年にXMSSがRFC 8391、2019年にLMSがRFC 8554として公開された。\n2015年に発表されたSPHINCSを改良したSPHINCS+が、2024年にSLH-DSA(FIPS 205)としてNISTの標準になった。",
+    "advantages": [
+      "安全性の根拠がハッシュ関数だけで、前提となる仮定が少ない",
+      "公開鍵のサイズが小さい"
+    ],
+    "disadvantages": [
+      "署名のサイズが大きく、ステートレス方式では数KB〜数十KBになる",
+      "ステートフル方式では使用済み鍵の管理を誤ると安全性が失われる",
+      "格子暗号の署名方式に比べて署名生成が遅い"
+    ],
+    "comparisons": [
+      {
+        "slug": "lattice-based-cryptography",
+        "note": "格子暗号の署名が性能とサイズのバランスに優れるのに対し、ハッシュベース署名は署名が大きく遅い代わりに安全性の前提が少ない"
+      }
+    ],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "slh-dsa",
+      "grover-algorithm"
+    ],
+    "references": [
+      {
+        "type": "RFC",
+        "label": "RFC 8391: XMSS: eXtended Merkle Signature Scheme",
+        "url": "https://www.rfc-editor.org/rfc/rfc8391"
+      },
+      {
+        "type": "RFC",
+        "label": "RFC 8554: Leighton-Micali Hash-Based Signatures",
+        "url": "https://www.rfc-editor.org/rfc/rfc8554"
+      }
+    ]
+  },
+  {
+    "slug": "code-based-cryptography",
+    "name": "符号ベース暗号",
+    "aliases": ["Code-based Cryptography", "符号暗号"],
+    "tagline": "誤り訂正符号の復号問題が解きにくいことを安全性の根拠とする暗号方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "わざと誤りを混ぜたデータから元のデータを復元する難しさを利用した暗号。正しい鍵を持つ人だけが誤りを取り除ける。",
+    "summary": "符号ベース暗号とは、誤り訂正符号を利用し、構造を隠した符号語に誤りを加えたデータから元のメッセージを求める問題(一般の線形符号の復号問題)の困難性を安全性の根拠とする暗号方式。\n秘密鍵を持つ受信者は符号の構造を知っているため高速に誤りを訂正できるが、公開鍵しか持たない攻撃者には一般の線形符号として扱うしかなく、復号が難しくなる。\n40年以上にわたって解析されてきたMcEliece暗号が代表例で、量子コンピュータでも効果的な攻撃が知られていないため耐量子暗号の候補とされる。\nNISTの標準化ではClassic McEliece・BIKE・HQCが鍵カプセル化方式の候補として評価され、2025年にHQCが追加の標準化対象に選ばれた。",
+    "history": "1978年、Robert McElieceがGoppa符号を用いた公開鍵暗号を発表した。\n1986年、Harald NiederreiterがMcEliece暗号の双対となる方式を提案した。\n2025年、NISTがML-KEMを補完する鍵カプセル化方式としてHQCを標準化対象に選定した。",
+    "advantages": [
+      "McEliece暗号は長年の解析に耐えており、安全性に関する信頼度が高い",
+      "方式によっては暗号化・復号を高速に処理できる"
+    ],
+    "disadvantages": [
+      "Classic McElieceの公開鍵は数百KB〜1MB程度と大きい",
+      "鍵を小さくする目的で符号へ構造を持たせると、その構造を突く攻撃を受ける場合がある"
+    ],
+    "relatedTerms": ["post-quantum-cryptography", "lattice-based-cryptography"],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "Classic McEliece",
+        "url": "https://classic.mceliece.org/"
+      }
+    ]
+  },
+  {
+    "slug": "multivariate-cryptography",
+    "name": "多変数多項式暗号",
+    "aliases": ["Multivariate Cryptography", "多変数公開鍵暗号", "MPKC"],
+    "tagline": "有限体上の多変数連立二次方程式を解く問題の困難性を安全性の根拠とする暗号方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "たくさんの変数を含む二次方程式の組を解く難しさを利用した暗号。主に電子署名に使われる。",
+    "summary": "多変数多項式暗号とは、有限体上の多変数の連立二次方程式を解く問題(MQ問題)がNP困難であることを利用した公開鍵暗号方式。\n秘密鍵として解きやすい構造を持つ方程式系を作り、それを線形変換で隠したものを公開鍵として公開する。\n主に署名方式として研究されている。署名サイズが小さく検証も速いが、公開鍵は大きくなりやすい。\nNIST標準化の第3ラウンドまで残ったRainbowが2022年に解読されるなど、隠した構造を突く攻撃が見つかってきた歴史があり、現在はUOV(Unbalanced Oil and Vinegar)系の方式が中心に研究されている。",
+    "history": "1988年、松本勉と今井秀樹が多変数多項式を用いた公開鍵暗号(C*)を発表した。この方式は1995年にJacques Patarinによって解読された。\n1999年、Kipnis・Patarin・GoubinがUOV署名を提案した。\n2022年、Ward BeullensがNIST標準化の最終候補だったRainbowに対し、ノートPCで週末程度の計算量で秘密鍵を復元する攻撃を発表した。",
+    "advantages": [
+      "署名サイズが小さく、署名の検証が高速",
+      "量子コンピュータでもMQ問題を多項式時間で解く方法は知られていない"
+    ],
+    "disadvantages": [
+      "公開鍵のサイズが数十KB以上と大きくなりやすい",
+      "秘密鍵の構造を隠す仕組みに対する攻撃で、多くの方式が解読されてきた"
+    ],
+    "relatedTerms": ["post-quantum-cryptography", "hash-based-signature"],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Breaking Rainbow Takes a Weekend on a Laptop",
+        "url": "https://eprint.iacr.org/2022/214"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "ml-kem",
+    "name": "ML-KEM",
+    "aliases": [
+      "Module-Lattice-Based Key-Encapsulation Mechanism",
+      "CRYSTALS-Kyber",
+      "Kyber",
+      "FIPS 203"
+    ],
+    "tagline": "NISTがFIPS 203として標準化した、格子暗号に基づく耐量子の鍵カプセル化方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "通信の暗号化に使う共通の鍵を、量子コンピュータにも破られにくい方法で相手と共有するための仕組み。",
+    "summary": "ML-KEM(Module-Lattice-Based Key-Encapsulation Mechanism)は、CRYSTALS-Kyberを基にNISTがFIPS 203として標準化した鍵カプセル化方式(KEM)。\n公開鍵を使って共有秘密を暗号化(カプセル化)して送り、受信者が秘密鍵で取り出すことで、通信の両端で同じ共通鍵を得る。従来の楕円曲線Diffie-Hellman鍵交換の置き換えにあたる。\n安全性はModule-LWE問題の困難性に基づき、強度に応じてML-KEM-512・ML-KEM-768・ML-KEM-1024の3つのパラメータセットが定義されている。\nTLSでは従来のX25519と組み合わせたハイブリッド鍵交換(X25519MLKEM768)として、主要なWebブラウザやCDNで導入が進んでいる。",
+    "history": "2017年、CRYSTALS-KyberがNIST耐量子暗号標準化の第1ラウンドに提出された。\n2022年、NISTが鍵カプセル化方式の標準化対象としてKyberを選定した。\n2024年8月、ML-KEMとしてFIPS 203が公開された。同年、Google ChromeがTLSのハイブリッド鍵交換をKyberからML-KEMに切り替えた。\n2025年、OpenSSH 10.0がML-KEMを用いたハイブリッド鍵交換をデフォルトにした。",
+    "advantages": [
+      "鍵生成・カプセル化・復号の処理が高速",
+      "公開鍵・暗号文が1〜2KB程度で、耐量子暗号の中では小さい",
+      "NISTの正式な標準であり、主要な暗号ライブラリが対応している"
+    ],
+    "disadvantages": [
+      "X25519の公開鍵(32バイト)に比べるとサイズが大きく、通信量が増える",
+      "格子暗号という単一の数学的仮定に依存するため、HQCなど別系統の方式で補完する方針が取られている"
+    ],
+    "comparisons": [
+      {
+        "slug": "elliptic-curve-cryptography",
+        "note": "楕円曲線Diffie-Hellman鍵交換はShorのアルゴリズムで破られるが、ML-KEMは量子コンピュータに対しても安全とされる。移行期には両者を組み合わせたハイブリッド方式が使われる"
+      }
+    ],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "lattice-based-cryptography",
+      "ml-dsa",
+      "elliptic-curve-cryptography"
+    ],
+    "references": [
+      {
+        "type": "Specification",
+        "label": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "type": "Official Website",
+        "label": "CRYSTALS-Kyber",
+        "url": "https://pq-crystals.org/kyber/"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "ml-dsa",
+    "name": "ML-DSA",
+    "aliases": [
+      "Module-Lattice-Based Digital Signature Algorithm",
+      "CRYSTALS-Dilithium",
+      "Dilithium",
+      "FIPS 204"
+    ],
+    "tagline": "NISTがFIPS 204として標準化した、格子暗号に基づく耐量子のデジタル署名方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "量子コンピュータが登場しても偽造されにくい電子署名の標準方式。",
+    "summary": "ML-DSA(Module-Lattice-Based Digital Signature Algorithm)は、CRYSTALS-Dilithiumを基にNISTがFIPS 204として標準化したデジタル署名方式。\nModule-LWE問題とModule-SIS問題の困難性を安全性の根拠とし、RSA署名やECDSAなど、Shorのアルゴリズムで破られる従来の署名方式の置き換えを想定している。\n強度に応じてML-DSA-44・ML-DSA-65・ML-DSA-87の3つのパラメータセットが定義され、ML-DSA-44では公開鍵が1,312バイト、署名が2,420バイトとなる。\nNISTは汎用の耐量子署名としてML-DSAを第一の選択肢に位置付けており、証明書やソフトウェア署名への導入が検討されている。",
+    "history": "2017年、CRYSTALS-DilithiumがNIST耐量子暗号標準化の第1ラウンドに提出された。\n2022年、NISTが署名方式の標準化対象としてDilithiumを選定した。\n2024年8月、ML-DSAとしてFIPS 204が公開された。",
+    "advantages": [
+      "署名生成・検証が高速",
+      "浮動小数点演算を必要とせず、実装しやすい",
+      "NISTの正式な標準であり、主要な暗号ライブラリが対応している"
+    ],
+    "disadvantages": [
+      "ECDSAなどに比べて公開鍵・署名が数十倍大きく、証明書チェーンのサイズが増える"
+    ],
+    "comparisons": [
+      {
+        "slug": "slh-dsa",
+        "note": "ML-DSAが格子暗号に基づき高速で署名も比較的小さいのに対し、SLH-DSAはハッシュ関数のみに依存し、署名が大きく遅い代わりに安全性の前提が少ない"
+      }
+    ],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "lattice-based-cryptography",
+      "ml-kem",
+      "slh-dsa"
+    ],
+    "references": [
+      {
+        "type": "Specification",
+        "label": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/204/final"
+      },
+      {
+        "type": "Official Website",
+        "label": "CRYSTALS-Dilithium",
+        "url": "https://pq-crystals.org/dilithium/"
+      }
+    ]
+  },
+  {
+    "slug": "slh-dsa",
+    "name": "SLH-DSA",
+    "aliases": [
+      "Stateless Hash-Based Digital Signature Algorithm",
+      "SPHINCS+",
+      "FIPS 205"
+    ],
+    "tagline": "NISTがFIPS 205として標準化した、ハッシュ関数のみに基づくステートレスな耐量子署名方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "ハッシュ関数だけを使って作られた、量子コンピュータに強い電子署名の標準方式。",
+    "summary": "SLH-DSA(Stateless Hash-Based Digital Signature Algorithm)は、SPHINCS+を基にNISTがFIPS 205として標準化したハッシュベース署名方式。\nワンタイム署名・数回署名(FORS)・Merkle木を多層に組み合わせた構造により、XMSSやLMSのような使用済み鍵の状態管理を不要にしている。\nハッシュ関数にはSHA-2またはSHAKEを用い、強度(128/192/256ビット相当)と、署名サイズを小さくする「s」・署名生成を速くする「f」の組み合わせで12のパラメータセットが定義されている。\n格子暗号のような数論的な仮定に依存しないため、ML-DSAに問題が見つかった場合の代替として位置付けられている。",
+    "history": "2015年、Bernsteinらがステートレスなハッシュベース署名SPHINCSを発表した。\n2017年、改良版のSPHINCS+がNISTの耐量子暗号標準化プロジェクトへ提出され、2022年に標準化対象として選定された。\n2024年8月、SLH-DSAとしてFIPS 205が公開された。",
+    "advantages": [
+      "安全性の根拠がハッシュ関数だけで、前提となる仮定が少ない",
+      "ステートフルなハッシュベース署名と異なり、鍵の状態を管理する必要がない",
+      "公開鍵が32〜64バイトと小さい"
+    ],
+    "disadvantages": ["署名が約8KB〜50KBと大きい", "署名生成がML-DSAより遅い"],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "hash-based-signature",
+      "ml-dsa"
+    ],
+    "references": [
+      {
+        "type": "Specification",
+        "label": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/205/final"
+      },
+      {
+        "type": "Official Website",
+        "label": "SPHINCS+",
+        "url": "https://sphincs.org/"
+      }
+    ]
+  },
+  {
+    "slug": "rsa-cryptography",
+    "name": "RSA暗号",
+    "aliases": ["RSA", "RSA Cryptosystem"],
+    "tagline": "大きな合成数の素因数分解が難しいことを安全性の根拠とする公開鍵暗号",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "大きな数を素数の掛け算に分解するのが難しいことを利用した、代表的な公開鍵暗号。量子コンピュータが実用化されると解読されると考えられている。",
+    "summary": "RSA暗号は、2つの大きな素数の積を公開鍵の一部とし、その素因数分解が古典コンピュータでは現実的な時間で行えないことを安全性の根拠とする公開鍵暗号方式。名称は考案者Rivest・Shamir・Adlemanの頭文字に由来する。\n暗号化とデジタル署名の両方に使え、TLS証明書・電子メール署名・ソフトウェア署名など、インターネットの基盤で長く使われてきた。\n現在は2,048ビット以上の鍵長が推奨されているが、量子コンピュータ上のShorのアルゴリズムを使うと素因数分解を多項式時間で行えるため、大規模な量子コンピュータが実現すると鍵長を伸ばしても安全性を保てない。\nこのため、NISTなどは耐量子暗号への計画的な移行を求めている。",
+    "history": "1977年、Ron Rivest・Adi Shamir・Leonard AdlemanがRSA暗号を考案し、1978年に論文として発表した。\nなお、英国GCHQのClifford Cocksが1973年に同等の方式を考案していたことが、1997年の機密解除で明らかになった。\n2000年、米国でのRSA暗号の特許が期限切れとなった。\n1994年に発表されたShorのアルゴリズムにより、量子コンピュータで解読できることが示された。",
+    "advantages": [
+      "暗号化と署名の両方に使え、長年の利用実績がある",
+      "署名の検証が高速"
+    ],
+    "disadvantages": [
+      "Shorのアルゴリズムにより、大規模な量子コンピュータで解読される",
+      "同等の安全性を得るのに楕円曲線暗号より長い鍵が必要"
+    ],
+    "comparisons": [
+      {
+        "slug": "elliptic-curve-cryptography",
+        "note": "楕円曲線暗号は256ビット程度の鍵でRSA暗号の3,072ビット鍵と同等の安全性を得られる。どちらもShorのアルゴリズムで破られる点は共通"
+      }
+    ],
+    "relatedTerms": [
+      "elliptic-curve-cryptography",
+      "shor-algorithm",
+      "post-quantum-cryptography",
+      "homomorphic-encryption"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems",
+        "url": "https://dl.acm.org/doi/10.1145/359340.359342"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "elliptic-curve-cryptography",
+    "name": "楕円曲線暗号",
+    "aliases": ["ECC", "Elliptic Curve Cryptography"],
+    "tagline": "楕円曲線上の離散対数問題の困難性を安全性の根拠とする公開鍵暗号",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "楕円曲線という図形の上での計算を利用した公開鍵暗号。RSA暗号より短い鍵で同じ強さを得られる。",
+    "summary": "楕円曲線暗号(ECC)は、有限体上の楕円曲線の点がなす群における離散対数問題の困難性を安全性の根拠とする公開鍵暗号の総称。\n鍵交換のECDH、デジタル署名のECDSA・EdDSA(Ed25519など)が代表的で、TLS・SSH・暗号資産・スマートフォンの認証など幅広く使われている。\n256ビット程度の鍵でRSA暗号の3,072ビット鍵と同等の安全性が得られるため、鍵・署名が小さく計算も軽い。\n一方、Shorのアルゴリズムは楕円曲線上の離散対数問題も多項式時間で解けるため、量子コンピュータに対してはRSA暗号と同様に安全ではなく、耐量子暗号への移行対象となっている。",
+    "history": "1985年、Neal KoblitzとVictor Millerがそれぞれ独立に楕円曲線を用いた暗号を提案した。\n2000年代にECDSAやECDHが標準化され、TLSなどで広く採用された。\n2006年にDaniel J. BernsteinがCurve25519を発表し、2011年には署名方式Ed25519が発表された。",
+    "advantages": [
+      "RSA暗号より短い鍵で同等の安全性が得られ、鍵・署名が小さい",
+      "計算量が少なく、組み込み機器やモバイル端末でも扱いやすい"
+    ],
+    "disadvantages": [
+      "Shorのアルゴリズムにより、大規模な量子コンピュータで解読される",
+      "曲線やパラメータの選び方、乱数の扱いを誤ると秘密鍵が漏えいする"
+    ],
+    "relatedTerms": [
+      "rsa-cryptography",
+      "shor-algorithm",
+      "ml-kem",
+      "post-quantum-cryptography"
+    ],
+    "references": [
+      {
+        "type": "RFC",
+        "label": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8032"
+      }
+    ]
+  },
+  {
+    "slug": "aes",
+    "name": "AES",
+    "aliases": ["Advanced Encryption Standard", "Rijndael", "FIPS 197"],
+    "tagline": "NISTが標準化した、128ビットのブロック単位でデータを暗号化する共通鍵暗号",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "暗号化と復号に同じ鍵を使う、世界で最も広く使われている暗号。256ビットの鍵を使えば量子コンピュータに対しても安全とされる。",
+    "summary": "AES(Advanced Encryption Standard)は、NISTがFIPS 197として標準化した共通鍵ブロック暗号。DaemenとRijmenが設計したRijndaelを基にしている。\n128ビットのブロック単位でデータを暗号化し、鍵長は128・192・256ビットの3種類で、それぞれ10・12・14ラウンドの変換を施す。\nTLS・ディスク暗号化・無線LANなどで標準的に使われ、GCMなどの暗号利用モードと組み合わせて認証付き暗号として用いられることが多い。\n量子コンピュータ上のGroverのアルゴリズムは鍵の総当たり探索を高速化し、実効的な安全性を鍵長の半分程度に下げるとされるが、AES-256を使えば十分な安全性が残ると考えられている。",
+    "history": "1997年、NISTがDESに代わる新しい暗号標準の公募を開始した。\n2000年、候補の中からRijndaelが選定された。\n2001年、AESとしてFIPS 197が公開された。",
+    "advantages": [
+      "長年の解析を経ても実用的な攻撃が見つかっていない",
+      "多くのCPUが専用命令を備えており、高速に処理できる",
+      "AES-256は量子コンピュータに対しても十分な安全性を持つとされる"
+    ],
+    "disadvantages": [
+      "共通鍵暗号であるため、鍵の共有には公開鍵暗号など別の仕組みが必要",
+      "ソフトウェア実装によってはキャッシュタイミング攻撃などのサイドチャネル攻撃を受けやすい"
+    ],
+    "relatedTerms": [
+      "grover-algorithm",
+      "post-quantum-cryptography",
+      "side-channel-attack"
+    ],
+    "references": [
+      {
+        "type": "Specification",
+        "label": "FIPS 197: Advanced Encryption Standard (AES)",
+        "url": "https://csrc.nist.gov/pubs/fips/197/final"
+      }
+    ]
+  },
+  {
+    "slug": "quantum-key-distribution",
+    "name": "量子鍵配送",
+    "aliases": ["QKD", "Quantum Key Distribution"],
+    "tagline": "光子などの量子状態を使い、盗聴を検知しながら共通鍵を共有する方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ", "量子コンピューティング"],
+    "plainSummary": "光の粒の性質を利用して、盗み見されたら分かる形で暗号の鍵を受け渡す技術。専用の通信設備が必要になる。",
+    "summary": "量子鍵配送(QKD)とは、光子の偏光や位相などの量子状態に情報を載せて送り、送受信者の間で共通鍵を共有する方式。\n量子状態は測定すると変化するという性質を利用するため、盗聴者が途中で情報を読み取ると誤り率の上昇として検知でき、安全性は計算問題の困難性ではなく物理法則に基づく。\n代表的なプロトコルにBB84やE91がある。\n一方、専用の光ファイバーや衛星通信などの設備が必要で、通信距離が限られるため長距離では中継ノードを信頼する必要がある。また、相手の認証には別途デジタル署名などが必要になる。\nこうした制約から、米国NSAや英国NCSCなどは、ソフトウェアで実装できる耐量子暗号への移行を優先する立場を示している。",
+    "history": "1984年、Charles BennettとGilles BrassardがBB84プロトコルを提案した。\n1991年、Artur Ekertが量子もつれを用いるE91プロトコルを提案した。\n2017年、中国の量子科学実験衛星「墨子号」を用いた衛星と地上局の間の量子鍵配送が報告された。",
+    "advantages": [
+      "安全性が計算量の仮定ではなく物理法則に基づく",
+      "盗聴を検知できる"
+    ],
+    "disadvantages": [
+      "専用のハードウェアと通信路が必要で、導入コストが大きい",
+      "光ファイバーでの通信距離が限られ、長距離では中継ノードを信頼する必要がある",
+      "通信相手の認証は別の仕組みに依存する"
+    ],
+    "comparisons": [
+      {
+        "slug": "post-quantum-cryptography",
+        "note": "量子鍵配送が量子力学の性質を使い専用設備で鍵を共有するのに対し、耐量子暗号は既存のコンピュータとネットワーク上でソフトウェアとして動作する"
+      }
+    ],
+    "relatedTerms": ["post-quantum-cryptography", "shor-algorithm"],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Quantum cryptography: Public key distribution and coin tossing",
+        "url": "https://doi.org/10.1016/j.tcs.2014.05.025"
+      },
+      {
+        "type": "Official Website",
+        "label": "Quantum Key Distribution (QKD) and Quantum Cryptography (QC) - NSA",
+        "url": "https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/"
+      }
+    ]
+  },
+  {
+    "slug": "shor-algorithm",
+    "name": "Shorのアルゴリズム",
+    "aliases": ["Shor's Algorithm", "ショアのアルゴリズム"],
+    "tagline": "量子コンピュータで素因数分解と離散対数問題を多項式時間で解くアルゴリズム",
+    "category": "技術",
+    "tags": ["量子コンピューティング", "暗号"],
+    "plainSummary": "量子コンピュータを使って、大きな数の素因数分解を短時間で行う方法。現在広く使われているRSA暗号などを解読できる。",
+    "summary": "Shorのアルゴリズムとは、Peter Shorが発表した、量子コンピュータ上で整数の素因数分解と離散対数問題を多項式時間で解くアルゴリズム。\n素因数分解を、ある関数の周期を求める問題に帰着させ、その周期を量子フーリエ変換で求めることで、古典コンピュータで知られている最良のアルゴリズムより指数関数的に高速な計算を実現する。\nRSA暗号は素因数分解、楕円曲線暗号やDiffie-Hellman鍵交換は離散対数問題の困難性に依存しているため、十分な規模の誤り耐性量子コンピュータが実現すると、これらの公開鍵暗号は解読される。\nこの脅威が、耐量子暗号の研究と標準化が進められている主な理由となっている。",
+    "history": "1994年、Peter Shorが国際会議FOCSで発表した。\n2001年、IBMの研究チームが7量子ビットの核磁気共鳴(NMR)量子コンピュータで15の素因数分解を実証した。\n2019年、Craig GidneyとMartin Ekeråが、2,048ビットのRSA暗号の解読に約2,000万物理量子ビットで約8時間を要するという見積もりを発表した。2025年には、Gidneyが100万物理量子ビット未満・1週間未満で解読できるとする改良版の見積もりを発表した。",
+    "disadvantages": [
+      "実行には大規模な誤り耐性量子コンピュータが必要で、暗号の解読に必要な規模は実現していない"
+    ],
+    "comparisons": [
+      {
+        "slug": "grover-algorithm",
+        "note": "Shorのアルゴリズムが公開鍵暗号の根拠となる問題を指数関数的に高速に解くのに対し、Groverのアルゴリズムによる高速化は平方根程度で、共通鍵暗号は鍵長を伸ばして対処できる"
+      }
+    ],
+    "relatedTerms": [
+      "rsa-cryptography",
+      "elliptic-curve-cryptography",
+      "post-quantum-cryptography",
+      "grover-algorithm"
+    ],
+    "faq": [
+      {
+        "question": "今の量子コンピュータでRSA暗号は解読できるのか？",
+        "answer": "現時点では、実用的な鍵長のRSA暗号を解読できる規模の誤り耐性量子コンピュータは実現していない。"
+      }
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+        "url": "https://arxiv.org/abs/quant-ph/9508027"
+      },
+      {
+        "type": "Research Paper",
+        "label": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+        "url": "https://arxiv.org/abs/1905.09749"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "grover-algorithm",
+    "name": "Groverのアルゴリズム",
+    "aliases": ["Grover's Algorithm", "グローバーのアルゴリズム"],
+    "tagline": "量子コンピュータで、構造のない探索問題を平方根程度の回数で解くアルゴリズム",
+    "category": "技術",
+    "tags": ["量子コンピューティング", "暗号"],
+    "plainSummary": "量子コンピュータを使って、たくさんの候補から正解を探す作業を速くする方法。共通鍵暗号の鍵探しも速くなるが、鍵を長くすれば対策できる。",
+    "summary": "Groverのアルゴリズムとは、Lov Groverが発表した、N個の候補から条件を満たすものを探す問題を、古典コンピュータのO(N)回に対しO(√N)回の問い合わせで解く量子アルゴリズム。\n暗号の文脈では、共通鍵暗号の鍵の総当たり探索やハッシュ関数の原像探索を高速化するため、実効的な安全性をビット数で半分程度に下げるとされる。\nただし高速化は平方根程度にとどまり、この上限は量子アルゴリズムで改善できないことが証明されている。また計算を並列化しにくいため、AES-256のように鍵長を伸ばすことで対処できると考えられている。",
+    "history": "1996年、Lov Groverが国際会議STOCで発表した。\n1997年、Bennett・Bernstein・Brassard・Vaziraniが、構造のない探索問題では平方根程度の高速化が量子アルゴリズムの上限であることを示した。",
+    "comparisons": [
+      {
+        "slug": "shor-algorithm",
+        "note": "Shorのアルゴリズムが公開鍵暗号を根本的に破るのに対し、Groverのアルゴリズムの影響は、共通鍵暗号やハッシュ関数の安全性をビット数で半分程度へ下げるだけにとどまる"
+      }
+    ],
+    "relatedTerms": [
+      "aes",
+      "shor-algorithm",
+      "hash-based-signature",
+      "post-quantum-cryptography"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "A fast quantum mechanical algorithm for database search",
+        "url": "https://arxiv.org/abs/quant-ph/9605043"
+      }
+    ]
+  },
+  {
+    "slug": "lean",
+    "name": "Lean",
+    "aliases": ["Lean 4", "Lean Theorem Prover", "Lean定理証明支援系"],
+    "tagline": "数学の証明やプログラムの正しさを機械的に検証できる、定理証明支援系を兼ねた関数型プログラミング言語",
+    "category": "技術",
+    "tags": ["推論", "知識", "定理証明"],
+    "plainSummary": "数学の証明をプログラムのように書き、コンピュータに正しいかどうかを一歩ずつ確かめさせるための言語。AIに数学の証明を書かせる研究でも使われている。",
+    "summary": "Lean(Lean 4)は、依存型理論に基づく定理証明支援系であり、汎用の関数型プログラミング言語でもあるソフトウェア。\n数学の定義・定理・証明をLeanのコードとして記述すると、型検査によって証明の各ステップが論理的に正しいかを機械的に検証できる。証明は自動化された推論手続き(タクティク)を組み合わせて書くことができ、人間とコンピュータが対話しながら証明を組み立てる。\nコミュニティによる数学ライブラリMathlibには、代数・解析・位相・数論など幅広い分野の定義と定理が形式化されており、数学者による研究成果の形式検証にも使われている。\nAI分野では、LLMが生成した証明の正しさをLeanで自動検証できることから、数学的に推論するAIの学習・評価環境として注目されている。生成した証明が検証を通るかどうかを報酬として強化学習に使う手法や、Leanで書かれた定理を集めたベンチマークが用いられている。",
+    "history": "2013年、Microsoft ResearchのLeonardo de MouraがLeanの開発を始めた。\n2017年、Lean 3がリリースされ、コミュニティによる数学ライブラリmathlibの開発が始まった。\n2021年、言語処理系の大部分をLean自身で書き直したLean 4が発表され、2023年にはmathlibのLean 4への移植が完了した。同年、開発を担う非営利組織Lean FROが設立された。\n2022年、数学者Peter Scholzeが提起した凝縮数学の定理をLeanで形式化するLiquid Tensor Experimentが完了した。\n2024年、Google DeepMindがLeanを用いて国際数学オリンピックの問題を解くAlphaProofを発表し、銀メダル相当の成績を収めた。",
+    "codeExamples": [
+      {
+        "title": "自然数の加法の交換法則を証明する",
+        "language": "lean",
+        "code": "theorem my_add_comm (a b : Nat) : a + b = b + a := by\n  exact Nat.add_comm a b"
+      },
+      {
+        "title": "関数を定義して実行する",
+        "language": "lean",
+        "code": "def double (n : Nat) : Nat := 2 * n\n\n#eval double 21  -- 42"
+      }
+    ],
+    "advantages": [
+      "証明が型検査によって機械的に検証されるため、人間の査読では見落とされる誤りを検出できる",
+      "Mathlibに多くの数学的な定義・定理が蓄積されており、既存の結果を再利用して証明を書ける",
+      "LLMが生成した証明の正誤を自動判定でき、AIの数学的推論の学習・評価に使える"
+    ],
+    "disadvantages": [
+      "数学の証明を形式化するには、紙の証明より多くの記述と専門的な知識が必要になる",
+      "Lean 3とLean 4の間に互換性がなく、Lean 3向けのコードや資料はそのまま使えない"
+    ],
+    "comparisons": [
+      {
+        "slug": "formal-logic",
+        "note": "形式論理が推論を記号と規則で扱う論理学の体系であるのに対し、Leanはその考え方を基に、証明をコンピュータ上で記述・検証するためのソフトウェア"
+      }
+    ],
+    "relatedTerms": [
+      "formal-logic",
+      "deductive-reasoning",
+      "neuro-symbolic-ai",
+      "symbolic-ai",
+      "reasoning-model",
+      "proof-assistant",
+      "mathlib",
+      "rocq",
+      "isabelle",
+      "dependent-type",
+      "alphaproof",
+      "autoformalization",
+      "minif2f",
+      "deepseek-prover"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "Lean",
+        "url": "https://lean-lang.org/"
+      },
+      {
+        "type": "GitHub",
+        "label": "leanprover/lean4",
+        "url": "https://github.com/leanprover/lean4"
+      },
+      {
+        "type": "GitHub",
+        "label": "leanprover-community/mathlib4",
+        "url": "https://github.com/leanprover-community/mathlib4"
+      },
+      {
+        "type": "Research Paper",
+        "label": "The Lean 4 Theorem Prover and Programming Language",
+        "url": "https://doi.org/10.1007/978-3-030-79876-5_37"
+      },
+      {
+        "type": "Research Paper",
+        "label": "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models",
+        "url": "https://arxiv.org/abs/2306.15626"
+      },
+      {
+        "type": "Blog",
+        "label": "AI achieves silver-medal standard solving International Mathematical Olympiad problems - Google DeepMind",
+        "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/"
+      }
+    ]
+  },
+  {
+    "slug": "proof-assistant",
+    "name": "定理証明支援系",
+    "aliases": [
+      "Proof Assistant",
+      "対話型定理証明器",
+      "Interactive Theorem Prover",
+      "ITP"
+    ],
+    "tagline": "人間が対話的に書いた数学の証明を、コンピュータが一歩ずつ検証するソフトウェア",
+    "category": "技術",
+    "tags": ["定理証明", "推論"],
+    "plainSummary": "人が書いた証明が本当に正しいかを、コンピュータが細かい一歩ずつまで確認してくれる道具。",
+    "summary": "定理証明支援系(Proof Assistant)とは、数学の定義・定理・証明を形式言語で記述し、その証明が論理規則に従っているかをコンピュータが機械的に検証するソフトウェア。\n証明の全てを自動で見つけるのではなく、人間が証明の方針を示し、細かな推論はタクティクと呼ばれる自動化手続きに任せるという対話的な使い方をする。\n多くの定理証明支援系は、証明の正しさを最終的に判定する部分を小さなカーネルに限定しており、カーネルさえ信頼できれば、タクティクや外部ツールが生成した証明も信頼できる設計になっている。\n代表的なものにLean・Rocq(旧Coq)・Isabelle・HOL Light・Agdaがあり、数学の定理の形式化や、ソフトウェア・ハードウェアの形式検証に使われている。\n近年は、LLMが生成した証明を検証する環境として、AIによる数学的推論の研究でも重要な役割を担っている。",
+    "history": "1967年、Nicolaas de Bruijnが数学の証明を計算機で検証する言語Automathの開発を始めた。\n1972年、Robin MilnerらがLCFを開発し、証明の正しさを型で保証するカーネルとタクティクによる証明の構成という、後の多くのシステムに引き継がれる設計を導入した。\n2005年に四色定理がCoqで、2014年にケプラー予想の証明がHOL LightとIsabelleで形式検証された。",
+    "advantages": [
+      "証明の誤りや抜けを機械的に検出でき、長大で複雑な証明の正しさを確かめられる",
+      "形式化された定理をライブラリとして蓄積し、再利用できる",
+      "AIが生成した証明の正誤を自動で判定する検証器として使える"
+    ],
+    "disadvantages": [
+      "紙の証明を形式化するには多くの手間と専門知識が必要になる",
+      "システムごとに論理体系や記法が異なり、ライブラリを相互に流用しにくい"
+    ],
+    "comparisons": [
+      {
+        "slug": "automated-theorem-proving",
+        "note": "自動定理証明が証明の発見を全自動で行うのに対し、定理証明支援系は人間が証明の方針を与え、コンピュータは主に検証と細部の補完を担う"
+      }
+    ],
+    "relatedTerms": [
+      "lean",
+      "rocq",
+      "isabelle",
+      "automated-theorem-proving",
+      "formal-verification",
+      "mathlib"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Formal Proof - Thomas C. Hales (Notices of the AMS, 2008)",
+        "url": "https://www.ams.org/notices/200811/tx081101370p.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "automated-theorem-proving",
+    "name": "自動定理証明",
+    "aliases": ["Automated Theorem Proving", "ATP", "自動定理証明器"],
+    "tagline": "与えられた命題の証明を、人間の介入なしにコンピュータが探索して見つける技術",
+    "category": "技術",
+    "tags": ["定理証明", "推論", "人工知能"],
+    "plainSummary": "数学や論理の問題について、コンピュータが自分で証明を探し出す技術。",
+    "summary": "自動定理証明(ATP)とは、公理と前提から目的の命題を導く証明を、コンピュータが自動的に探索する技術。\n一階述語論理の定理証明器では、導出原理(Resolution)や等式推論を用いて、命題の否定から矛盾を導けるかを探索する方式が代表的で、VampireやE proverなどが知られる。\n命題論理の充足可能性を判定するSATソルバーや、算術・配列などの理論を扱えるSMTソルバー(Z3など)も広い意味での自動証明技術であり、ソフトウェアの形式検証で多用されている。\nLeanやIsabelleなどの定理証明支援系では、外部の自動定理証明器を呼び出して証明の細部を自動化する機能も使われる。\n近年はLLMに証明を生成させ、定理証明支援系で検証する手法も研究されており、記号的な探索とニューラルネットワークを組み合わせる流れが進んでいる。",
+    "history": "1956年、Allen Newell・Herbert Simon・Cliff ShawがLogic Theoristを開発し、『プリンキピア・マテマティカ』の定理の一部を自動で証明した。これは最初期のAIプログラムの1つとされる。\n1965年、John Alan Robinsonが導出原理を発表し、一階述語論理の自動証明の基盤となった。\n1996年、William McCuneの定理証明器EQPが、長年未解決だったロビンス予想を証明した。",
+    "advantages": [
+      "人間の介入なしに証明を探索できる",
+      "SAT/SMTソルバーはハードウェアやソフトウェアの検証で実用化されている"
+    ],
+    "disadvantages": [
+      "探索空間が膨大になるため、高度な数学の定理を自動で証明することは難しい",
+      "一階述語論理などの表現力の制約から、扱える問題の形式が限られる"
+    ],
+    "relatedTerms": [
+      "proof-assistant",
+      "formal-logic",
+      "deductive-reasoning",
+      "symbolic-ai",
+      "formal-verification"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "A Machine-Oriented Logic Based on the Resolution Principle",
+        "url": "https://doi.org/10.1145/321250.321253"
+      }
+    ]
+  },
+  {
+    "slug": "formal-verification",
+    "name": "形式検証",
+    "aliases": ["Formal Verification", "形式的検証"],
+    "tagline": "ソフトウェアやハードウェアが仕様を満たすことを、数学的な証明によって確かめる手法",
+    "category": "技術",
+    "tags": ["定理証明", "信頼性"],
+    "plainSummary": "プログラムや回路が正しく動くことを、テストではなく数学の証明で確かめる方法。",
+    "summary": "形式検証(Formal Verification)とは、システムの仕様を数理論理で厳密に記述し、ソフトウェアやハードウェアがその仕様を満たすことを数学的に証明する手法。\nテストが有限個の入力に対する動作しか確かめられないのに対し、形式検証は全ての入力・状態について性質が成り立つことを示せる。\n状態空間を網羅的に探索するモデル検査、SAT/SMTソルバーによる自動検証、定理証明支援系を使った対話的な証明などの方法がある。\nCPUの設計検証、OSカーネル(seL4)やCコンパイラ(CompCert)の正しさの証明、クラウドのアクセス制御ポリシーの検証などで実用化されている。\nAI分野では、LLMが生成したコードの正しさを保証する手段として、形式検証と組み合わせる研究が進んでいる。",
+    "history": "1969年、Tony Hoareがプログラムの正しさを論理的に証明するためのHoare論理を発表した。\n1981年、Edmund ClarkeとAllen Emerson、およびJean-Pierre QueilleとJoseph Sifakisがそれぞれモデル検査を提案した。\n2009年、OSマイクロカーネルseL4の機能的な正しさがIsabelle/HOLで証明された。",
+    "advantages": [
+      "テストでは見つけにくいコーナーケースの不具合も含め、仕様違反がないことを保証できる",
+      "航空・鉄道・半導体など、不具合のコストが大きい分野で信頼性を高められる"
+    ],
+    "disadvantages": [
+      "仕様の形式化と証明に大きな工数と専門知識が必要",
+      "証明できるのは記述した仕様に対する正しさだけで、仕様そのものの誤りは防げない"
+    ],
+    "relatedTerms": [
+      "proof-assistant",
+      "automated-theorem-proving",
+      "isabelle",
+      "rocq",
+      "lean"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "seL4",
+        "url": "https://sel4.systems/"
+      }
+    ]
+  },
+  {
+    "slug": "dependent-type",
+    "name": "依存型",
+    "aliases": ["Dependent Type", "依存型理論", "Dependent Type Theory"],
+    "tagline": "値に依存して決まる型を扱える型システム。命題や証明を型として表現できる",
+    "category": "技術",
+    "tags": ["定理証明", "知識"],
+    "plainSummary": "「長さ3のリスト」のように、具体的な値を含めて型を決められる仕組み。数学の命題を型として書けるため、証明の検証に使われる。",
+    "summary": "依存型(Dependent Type)とは、型が値に依存して決まる型システム。例えば「長さnのベクトル」のように、自然数nという値をパラメータに持つ型を定義できる。\n依存型を使うと「全ての自然数について〜が成り立つ」といった量化を含む数学的な命題を型として表現でき、その型を持つ項(プログラム)を構成することがそのまま命題の証明になる。\nこの性質により、依存型理論はLean・Rocq(旧Coq)・Agdaなどの定理証明支援系の論理的な基盤となっている。\nプログラミングでは、配列の範囲外アクセスがないことなどを型検査の段階で保証でき、IdrisやAgdaのように依存型を備えたプログラミング言語も存在する。",
+    "history": "1970年代初頭、Per Martin-Löfが依存型を中心とする直観主義型理論を提唱した。\n1988年、Thierry CoquandとGérard Huetが構成の計算(Calculus of Constructions)を発表し、これに帰納型を加えた体系がCoq(現Rocq)やLeanの基盤となった。",
+    "codeExamples": [
+      {
+        "title": "長さを型に持つベクトル(Lean 4)",
+        "language": "lean",
+        "code": "inductive Vec (α : Type) : Nat → Type where\n  | nil  : Vec α 0\n  | cons : α → Vec α n → Vec α (n + 1)"
+      }
+    ],
+    "advantages": [
+      "プログラムの性質や数学の命題を型として表現し、型検査で検証できる",
+      "実行前に多くの不具合を排除できる"
+    ],
+    "disadvantages": [
+      "型検査や型推論が複雑になり、プログラムを書く際の記述量が増える",
+      "使いこなすには型理論の知識が必要"
+    ],
+    "relatedTerms": [
+      "curry-howard-correspondence",
+      "proof-assistant",
+      "lean",
+      "rocq"
+    ],
+    "references": [
+      {
+        "type": "Documentation",
+        "label": "Theorem Proving in Lean 4",
+        "url": "https://lean-lang.org/theorem_proving_in_lean4/"
+      }
+    ]
+  },
+  {
+    "slug": "curry-howard-correspondence",
+    "name": "カリー＝ハワード対応",
+    "aliases": [
+      "Curry-Howard Correspondence",
+      "Curry-Howard同型対応",
+      "Propositions as Types"
+    ],
+    "tagline": "論理学の命題と証明が、プログラムの型とプログラムにそれぞれ対応するという関係",
+    "category": "技術",
+    "tags": ["定理証明", "知識"],
+    "plainSummary": "「数学の証明」と「プログラム」は実は同じ構造を持っている、という発見。この考え方により、プログラムの型チェックで証明を確かめられる。",
+    "summary": "カリー＝ハワード対応とは、論理学における命題と証明が、型付きラムダ計算における型とプログラムにそれぞれ対応するという関係。「命題は型、証明はプログラム」とも表現される。\n例えば「AならばB」という含意の命題はAからBへの関数型に、「AかつB」は直積型に対応し、命題の証明を書くことはその型を持つプログラムを書くことにあたる。\nこの対応により、プログラムの型検査を証明の検証として使えるようになり、Lean・Rocq(旧Coq)・Agdaなどの定理証明支援系の理論的な土台となっている。",
+    "history": "1934年、Haskell Curryがコンビネータ論理の型と論理式の対応を指摘した。\n1969年、William Howardが自然演繹と型付きラムダ計算の対応を論じた原稿をまとめ、1980年に出版された。",
+    "relatedTerms": [
+      "dependent-type",
+      "proof-assistant",
+      "formal-logic",
+      "lean"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Propositions as Types - Philip Wadler",
+        "url": "https://dl.acm.org/doi/10.1145/2699407"
+      }
+    ]
+  },
+  {
+    "slug": "mathlib",
+    "name": "Mathlib",
+    "aliases": ["mathlib4", "mathlib"],
+    "tagline": "Leanコミュニティが開発する、形式化された数学の統合ライブラリ",
+    "category": "技術",
+    "tags": ["定理証明", "知識"],
+    "plainSummary": "コンピュータで正しさを確認済みの数学の定義と定理を、みんなで集めた巨大なライブラリ。",
+    "summary": "Mathlibとは、定理証明支援系Lean向けにコミュニティが開発している、形式化された数学のライブラリ。\n代数・解析・位相・測度論・数論・圏論など、大学から研究レベルまでの幅広い分野の定義と定理が、1つのライブラリとして一貫した形で形式化されている。\n世界中の数学者・計算機科学者がGitHub上で共同開発しており、追加される定義や証明はレビューと継続的インテグレーションによる検証を経て取り込まれる。\nAIによる定理証明の研究では、Mathlibの定理が学習データや評価用の問題、証明を書く際に参照する前提知識として広く使われている。",
+    "history": "2017年、Lean 3向けにmathlibの開発が始まった。\n2023年、Lean 4への移植が完了し、Mathlib(mathlib4)として開発が続けられている。同年、Terence Taoらが多項式Freiman–Ruzsa予想の証明を数週間でLeanとMathlibを用いて形式化した。",
+    "advantages": [
+      "多くの分野の数学が単一のライブラリにまとまっており、分野をまたいだ定理を組み合わせて使える",
+      "全ての証明が機械的に検証されている"
+    ],
+    "disadvantages": [
+      "ライブラリが大規模なため、必要な定理を探すのに慣れが必要",
+      "開発が活発で、定理名や構成の変更に追従する手間がかかる"
+    ],
+    "relatedTerms": ["lean", "proof-assistant", "autoformalization"],
+    "references": [
+      {
+        "type": "GitHub",
+        "label": "leanprover-community/mathlib4",
+        "url": "https://github.com/leanprover-community/mathlib4"
+      },
+      {
+        "type": "Documentation",
+        "label": "Mathlib documentation",
+        "url": "https://leanprover-community.github.io/mathlib4_docs/"
+      }
+    ]
+  },
+  {
+    "slug": "rocq",
+    "name": "Rocq",
+    "aliases": ["Rocq Prover", "Coq"],
+    "tagline": "INRIAで開発された、依存型理論に基づく定理証明支援系。旧称Coq",
+    "category": "技術",
+    "tags": ["定理証明", "推論"],
+    "plainSummary": "フランスで生まれた、数学の証明やプログラムの正しさを確かめるための代表的な道具。以前はCoqと呼ばれていた。",
+    "summary": "Rocq(旧称Coq)は、フランス国立情報学自動制御研究所(INRIA)を中心に開発されている定理証明支援系。\n帰納型を備えた構成の計算(Calculus of Inductive Constructions)を論理的な基盤とし、仕様記述・プログラミング言語Gallinaで定義や命題を書き、タクティクを用いて対話的に証明を構成する。\n証明済みのプログラムをOCamlやHaskellのコードとして抽出する機能を持ち、検証済みCコンパイラCompCertなど、正しさを証明したソフトウェアの開発に使われてきた。\n数学の分野でも、四色定理やFeit–Thompsonの定理(奇数位数定理)の形式化で知られる。",
+    "history": "1984年、Thierry CoquandとGérard HuetがINRIAで開発を始め、1989年に最初のバージョンが公開された。\n2005年、Georges Gonthierらが四色定理の証明をCoqで形式化した。\n2013年、ACMソフトウェアシステム賞を受賞した。\n2025年、名称をCoqからRocq Proverに変更した。",
+    "advantages": [
+      "長い開発の歴史があり、プログラム検証分野での実績とライブラリが豊富",
+      "証明済みのプログラムを実行可能なコードとして抽出できる"
+    ],
+    "disadvantages": [
+      "数学ライブラリの規模や開発の勢いでは、近年はLean/Mathlibが先行している",
+      "改名に伴い、ドキュメントや資料でCoqとRocqの表記が混在している"
+    ],
+    "comparisons": [
+      {
+        "slug": "lean",
+        "note": "どちらも帰納型を持つ依存型理論に基づく定理証明支援系。Rocqはプログラム検証での実績が長く、Leanは大規模な数学ライブラリMathlibとAI研究での利用が多い"
+      }
+    ],
+    "relatedTerms": [
+      "proof-assistant",
+      "lean",
+      "isabelle",
+      "dependent-type",
+      "formal-verification"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "The Rocq Prover",
+        "url": "https://rocq-prover.org/"
+      },
+      {
+        "type": "GitHub",
+        "label": "rocq-prover/rocq",
+        "url": "https://github.com/rocq-prover/rocq"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "isabelle",
+    "name": "Isabelle",
+    "aliases": ["Isabelle/HOL"],
+    "tagline": "ケンブリッジ大学とミュンヘン工科大学で開発された汎用の定理証明支援系",
+    "category": "技術",
+    "tags": ["定理証明", "推論"],
+    "plainSummary": "高階論理を使って、数学の証明やソフトウェアの正しさを確かめる定理証明の道具。",
+    "summary": "Isabelleは、さまざまな論理体系を載せられる汎用の定理証明支援系で、高階論理(HOL)を用いるIsabelle/HOLが最も広く使われている。\n人間が読みやすい構造化された証明言語Isarを備え、数学の教科書に近い形で証明を記述できる。\nSledgehammerと呼ばれる機能で外部の自動定理証明器やSMTソルバーを呼び出し、証明の細部を自動で補完できる点が特徴。\nOSマイクロカーネルseL4の検証などに使われ、形式化された証明を集めたArchive of Formal Proofsが公開されている。\nLLMによる定理証明の研究でも、Leanと並んで評価環境として使われている。",
+    "history": "1986年、ケンブリッジ大学のLawrence PaulsonがIsabelleを発表した。その後、ミュンヘン工科大学のTobias Nipkowらとともに開発が続けられている。\n2009年、seL4マイクロカーネルの機能的な正しさがIsabelle/HOLで証明された。",
+    "advantages": [
+      "Sledgehammerにより外部の自動証明器を活用でき、証明の手間を減らせる",
+      "構造化された証明言語Isarにより、人間が読みやすい証明を書ける"
+    ],
+    "disadvantages": [
+      "依存型を持たないため、依存型で自然に書ける一部の数学的構成は記述しにくい"
+    ],
+    "relatedTerms": [
+      "proof-assistant",
+      "automated-theorem-proving",
+      "formal-verification",
+      "lean",
+      "rocq"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "Isabelle",
+        "url": "https://isabelle.in.tum.de/"
+      },
+      {
+        "type": "Official Website",
+        "label": "Archive of Formal Proofs",
+        "url": "https://www.isa-afp.org/"
+      }
+    ]
+  },
+  {
+    "slug": "autoformalization",
+    "name": "自動形式化",
+    "aliases": ["Autoformalization", "オートフォーマライゼーション"],
+    "tagline": "自然言語で書かれた数学の命題や証明を、定理証明支援系で扱える形式言語へ自動で変換する技術",
+    "category": "技術",
+    "tags": ["定理証明", "LLM"],
+    "plainSummary": "教科書や論文に普通の言葉で書かれた数学を、コンピュータが検証できる専用の言語へ自動で書き換える技術。",
+    "summary": "自動形式化(Autoformalization)とは、自然言語やLaTeXで書かれた数学の定義・命題・証明を、LeanやIsabelleなどの定理証明支援系で扱える形式言語に自動で変換する技術。\n人手による形式化は大きな労力を要するため、自動形式化が実現すれば、既存の数学文献を大規模に形式化して検証したり、AIによる定理証明の学習データを大量に作ったりできる。\n近年はLLMを用いた手法が中心で、競技数学の問題をLLMで形式化し、それを強化学習の問題集として使う手法がAlphaProofなどで採用されている。\n一方、変換結果が構文的に正しくても元の命題と意味が一致しているかは自動で判定しにくく、形式化の正確さの評価が課題とされる。",
+    "history": "2020年、Christian Szegedyが自動形式化を汎用的なAIに向けた有望な方向性として論じた。\n2022年、Yuhuai Wuらが、LLMを用いて競技数学の問題をIsabelle/HOLへ形式化できることを示した。",
+    "disadvantages": [
+      "生成された形式的な命題が元の意味を正しく表しているかを自動で確かめにくい",
+      "Mathlibなどのライブラリに存在しない概念を含む命題は変換が難しい"
+    ],
+    "relatedTerms": [
+      "lean",
+      "mathlib",
+      "alphaproof",
+      "proof-assistant",
+      "synthetic-data"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Autoformalization with Large Language Models",
+        "url": "https://arxiv.org/abs/2205.12615"
+      }
+    ]
+  },
+  {
+    "slug": "alphaproof",
+    "name": "AlphaProof",
+    "tagline": "Google DeepMindが開発した、Leanで形式的な証明を生成する強化学習ベースの数学AI",
+    "category": "モデル",
+    "tags": ["定理証明", "強化学習"],
+    "plainSummary": "数学オリンピックの問題を解き、その証明をコンピュータで検証できる形で書き出すGoogle DeepMindのAI。",
+    "summary": "AlphaProofは、Google DeepMindが開発した数学の定理証明システム。証明をLeanの形式言語で生成するため、出力された証明の正しさをLeanで機械的に検証できる。\n囲碁のAlphaZeroと同様の強化学習の枠組みを用い、事前学習済みの言語モデルを、Leanの検証結果をもとに訓練する。訓練用の問題として、自然言語の数学の問題をGeminiで大量にLeanへ自動形式化して使った。\n2024年の国際数学オリンピック(IMO)では、幾何問題を担当したAlphaGeometry 2と組み合わせて6問中4問を解き、銀メダル相当の成績を収めた。ただし、問題は人手でLeanに形式化して与えられ、一部の問題の解答には数日を要した。",
+    "history": "2024年7月、Google DeepMindがAlphaProofを発表し、AlphaGeometry 2とあわせてIMO 2024で銀メダル相当の成績を収めたことを公表した。",
+    "relatedTerms": [
+      "lean",
+      "alphageometry",
+      "autoformalization",
+      "alphago",
+      "reinforcement-learning",
+      "gemini"
+    ],
+    "comparisons": [
+      {
+        "slug": "alphageometry",
+        "note": "AlphaGeometryが幾何問題に特化し独自の記号推論エンジンを使うのに対し、AlphaProofは代数・数論などを対象にLeanで証明を生成する"
+      }
+    ],
+    "references": [
+      {
+        "type": "Blog",
+        "label": "AI achieves silver-medal standard solving International Mathematical Olympiad problems - Google DeepMind",
+        "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/"
+      }
+    ]
+  },
+  {
+    "slug": "alphageometry",
+    "name": "AlphaGeometry",
+    "tagline": "言語モデルと記号推論エンジンを組み合わせ、数学オリンピックの幾何問題を解くGoogle DeepMindのAI",
+    "category": "モデル",
+    "tags": ["定理証明", "推論"],
+    "plainSummary": "補助線のアイデアをAIが考え、論理的な推論はルールに基づくプログラムが担うことで、難しい幾何の証明問題を解くシステム。",
+    "summary": "AlphaGeometryは、Google DeepMindが開発した、国際数学オリンピック(IMO)レベルの平面幾何の問題を解くシステム。\n言語モデルが補助点や補助線の追加といった発想を提案し、記号推論エンジンがその構成をもとに演繹的に証明を進めるという、ニューロシンボリックな構成をとる。\n言語モデルの学習には人間の証明データを使わず、記号推論エンジンで生成した約1億件の合成データを用いた。\nIMOの幾何問題30問のベンチマークで25問を解き、従来の最良手法(10問)を大きく上回った。後継のAlphaGeometry 2は、2024年のIMOでAlphaProofとともに使われた。",
+    "history": "2024年1月、Trinhらが論文「Solving olympiad geometry without human demonstrations」をNatureで発表した。\n2024年7月、改良版のAlphaGeometry 2がIMO 2024の幾何問題を解いたことが公表された。",
+    "advantages": [
+      "人間の証明データを使わず、合成データだけで学習できる",
+      "記号推論エンジンが証明を構成するため、出力される証明を人間が検証できる"
+    ],
+    "disadvantages": [
+      "対象が平面幾何に限られ、他分野の問題には直接適用できない"
+    ],
+    "relatedTerms": [
+      "alphaproof",
+      "neuro-symbolic-ai",
+      "synthetic-data",
+      "deductive-reasoning"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Solving olympiad geometry without human demonstrations",
+        "url": "https://www.nature.com/articles/s41586-023-06747-5"
+      },
+      {
+        "type": "GitHub",
+        "label": "google-deepmind/alphageometry",
+        "url": "https://github.com/google-deepmind/alphageometry"
+      }
+    ]
+  },
+  {
+    "slug": "minif2f",
+    "name": "miniF2F",
+    "tagline": "数学オリンピックなどの問題を複数の定理証明支援系で形式化した、定理証明AIのベンチマーク",
+    "category": "評価",
+    "tags": ["定理証明", "ベンチマーク"],
+    "plainSummary": "数学コンテストの問題を、コンピュータが検証できる形式で書いた問題集。AIの証明能力を比べるために使われる。",
+    "summary": "miniF2Fは、AMC・AIME・IMOなどの数学コンテストや、MATHデータセットから集めた488問を、LeanやIsabelleなど複数の定理証明支援系向けに形式化したベンチマーク。\n問題は検証用と評価用に244問ずつ分かれている。モデルの生成した形式的な証明について、定理証明支援系の検証を通るかどうかで正答を判定する。\n証明の正誤を機械的に判定できるため、自然言語の解答を採点するベンチマークと異なり、途中の論理の誤りも見逃さずに評価できる。\nDeepSeek-Proverなど、LLMベースの定理証明モデルの性能比較で標準的に使われている。",
+    "history": "2021年、OpenAIのKunhao Zheng・Jesse Michael Han・Stanislas Poluが論文で発表した。",
+    "advantages": [
+      "証明の正しさを定理証明支援系で機械的に判定できる",
+      "複数の定理証明支援系で同じ問題を扱え、システム間の比較ができる"
+    ],
+    "disadvantages": [
+      "問題数が少なく、上位モデルの正答率の上昇によって性能差を測りにくくなっている",
+      "競技数学に偏っており、研究レベルの数学の能力は測れない"
+    ],
+    "relatedTerms": ["benchmark", "lean", "isabelle", "deepseek-prover"],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "MiniF2F: a cross-system benchmark for formal Olympiad-level mathematics",
+        "url": "https://arxiv.org/abs/2109.00110"
+      },
+      {
+        "type": "GitHub",
+        "label": "openai/miniF2F",
+        "url": "https://github.com/openai/miniF2F"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "deepseek-prover",
+    "name": "DeepSeek-Prover",
+    "tagline": "DeepSeekが公開した、Lean 4の形式的な証明を生成するオープンウェイトの定理証明モデル",
+    "category": "モデル",
+    "tags": ["定理証明", "オープンウェイト", "強化学習"],
+    "plainSummary": "数学の証明を、Leanというコンピュータが検証できる言語で書くことに特化したDeepSeekのAI。",
+    "summary": "DeepSeek-Proverは、中国のDeepSeekが開発した、Lean 4の形式的な証明を生成するLLMのシリーズで、モデルの重みが公開されている。\n自然言語の問題をLeanへ自動形式化して大量の学習データを作り、生成した証明がLeanの検証を通るかを報酬として強化学習を行う。\n2025年4月公開のDeepSeek-Prover-V2では、大きな定理を補題に分解して証明する手法を取り入れ、671Bパラメータのモデルが、miniF2Fの評価用問題で88.9%の正答率を報告した。",
+    "history": "2024年5月、DeepSeek-Prover(V1)が発表された。\n2024年8月、定理証明支援系からのフィードバックを用いた強化学習とモンテカルロ木探索を取り入れたDeepSeek-Prover-V1.5が公開された。\n2025年4月、DeepSeek-Prover-V2が公開された。",
+    "relatedTerms": [
+      "deepseek",
+      "lean",
+      "minif2f",
+      "autoformalization",
+      "rlvr",
+      "monte-carlo-tree-search"
+    ],
+    "references": [
+      {
+        "type": "GitHub",
+        "label": "deepseek-ai/DeepSeek-Prover-V2",
+        "url": "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+      },
+      {
+        "type": "Research Paper",
+        "label": "DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search",
+        "url": "https://arxiv.org/abs/2408.08152"
+      }
+    ],
+    "updatedAt": "2026-12-11"
   }
 ]
