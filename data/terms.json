@@ -5949,7 +5949,8 @@
       "longcat",
       "kimi",
       "glm",
-      "laguna"
+      "laguna",
+      "deepseek-prover"
     ],
     "faq": [
       {
@@ -17734,7 +17735,8 @@
       "monte-carlo-tree-search",
       "reinforcement-learning",
       "q-learning",
-      "deep-learning"
+      "deep-learning",
+      "alphaproof"
     ],
     "faq": [
       {
@@ -27242,7 +27244,8 @@
       "machine-learning",
       "deductive-reasoning",
       "formal-logic",
-      "knowledge-representation"
+      "knowledge-representation",
+      "automated-theorem-proving"
     ],
     "faq": [
       {
@@ -27290,7 +27293,8 @@
       "deep-learning",
       "explainable-ai",
       "differentiable-reasoning",
-      "lean"
+      "lean",
+      "alphageometry"
     ],
     "faq": [
       {
@@ -27626,7 +27630,9 @@
       "ontology",
       "deductive-reasoning",
       "knowledge-representation",
-      "lean"
+      "lean",
+      "automated-theorem-proving",
+      "curry-howard-correspondence"
     ]
   },
   {
@@ -32164,7 +32170,16 @@
       "deductive-reasoning",
       "neuro-symbolic-ai",
       "symbolic-ai",
-      "reasoning-model"
+      "reasoning-model",
+      "proof-assistant",
+      "mathlib",
+      "rocq",
+      "isabelle",
+      "dependent-type",
+      "alphaproof",
+      "autoformalization",
+      "minif2f",
+      "deepseek-prover"
     ],
     "references": [
       {
@@ -32198,5 +32213,456 @@
         "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/"
       }
     ]
+  },
+  {
+    "slug": "proof-assistant",
+    "name": "定理証明支援系",
+    "aliases": [
+      "Proof Assistant",
+      "対話型定理証明器",
+      "Interactive Theorem Prover",
+      "ITP"
+    ],
+    "tagline": "人間が対話的に書いた数学の証明を、コンピュータが一歩ずつ検証するソフトウェア",
+    "category": "技術",
+    "tags": ["定理証明", "推論"],
+    "plainSummary": "人が書いた証明が本当に正しいかを、コンピュータが細かい一歩ずつまで確認してくれる道具。",
+    "summary": "定理証明支援系(Proof Assistant)とは、数学の定義・定理・証明を形式言語で記述し、その証明が論理規則に従っているかをコンピュータが機械的に検証するソフトウェア。\n証明の全てを自動で見つけるのではなく、人間が証明の方針を示し、細かな推論はタクティクと呼ばれる自動化手続きに任せるという対話的な使い方をする。\n多くの定理証明支援系は、証明の正しさを最終的に判定する部分を小さなカーネルに限定しており、カーネルさえ信頼できれば、タクティクや外部ツールが生成した証明も信頼できる設計になっている。\n代表的なものにLean・Rocq(旧Coq)・Isabelle・HOL Light・Agdaがあり、数学の定理の形式化や、ソフトウェア・ハードウェアの形式検証に使われている。\n近年は、LLMが生成した証明を検証する環境として、AIによる数学的推論の研究でも重要な役割を担っている。",
+    "history": "1967年、Nicolaas de Bruijnが数学の証明を計算機で検証する言語Automathの開発を始めた。\n1972年、Robin MilnerらがLCFを開発し、証明の正しさを型で保証するカーネルとタクティクによる証明の構成という、後の多くのシステムに引き継がれる設計を導入した。\n2005年に四色定理がCoqで、2014年にケプラー予想の証明がHOL LightとIsabelleで形式検証された。",
+    "advantages": [
+      "証明の誤りや抜けを機械的に検出でき、長大で複雑な証明の正しさを確かめられる",
+      "形式化された定理をライブラリとして蓄積し、再利用できる",
+      "AIが生成した証明の正誤を自動で判定する検証器として使える"
+    ],
+    "disadvantages": [
+      "紙の証明を形式化するには多くの手間と専門知識が必要になる",
+      "システムごとに論理体系や記法が異なり、ライブラリを相互に流用しにくい"
+    ],
+    "comparisons": [
+      {
+        "slug": "automated-theorem-proving",
+        "note": "自動定理証明が証明の発見を全自動で行うのに対し、定理証明支援系は人間が証明の方針を与え、コンピュータは主に検証と細部の補完を担う"
+      }
+    ],
+    "relatedTerms": [
+      "lean",
+      "rocq",
+      "isabelle",
+      "automated-theorem-proving",
+      "formal-verification",
+      "mathlib"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Formal Proof - Thomas C. Hales (Notices of the AMS, 2008)",
+        "url": "https://www.ams.org/notices/200811/tx081101370p.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "automated-theorem-proving",
+    "name": "自動定理証明",
+    "aliases": ["Automated Theorem Proving", "ATP", "自動定理証明器"],
+    "tagline": "与えられた命題の証明を、人間の介入なしにコンピュータが探索して見つける技術",
+    "category": "技術",
+    "tags": ["定理証明", "推論", "人工知能"],
+    "plainSummary": "数学や論理の問題について、コンピュータが自分で証明を探し出す技術。",
+    "summary": "自動定理証明(ATP)とは、公理と前提から目的の命題を導く証明を、コンピュータが自動的に探索する技術。\n一階述語論理の定理証明器では、導出原理(Resolution)や等式推論を用いて、命題の否定から矛盾を導けるかを探索する方式が代表的で、VampireやE proverなどが知られる。\n命題論理の充足可能性を判定するSATソルバーや、算術・配列などの理論を扱えるSMTソルバー(Z3など)も広い意味での自動証明技術であり、ソフトウェアの形式検証で多用されている。\nLeanやIsabelleなどの定理証明支援系では、外部の自動定理証明器を呼び出して証明の細部を自動化する機能も使われる。\n近年はLLMに証明を生成させ、定理証明支援系で検証する手法も研究されており、記号的な探索とニューラルネットワークを組み合わせる流れが進んでいる。",
+    "history": "1956年、Allen Newell・Herbert Simon・Cliff ShawがLogic Theoristを開発し、『プリンキピア・マテマティカ』の定理の一部を自動で証明した。これは最初期のAIプログラムの1つとされる。\n1965年、John Alan Robinsonが導出原理を発表し、一階述語論理の自動証明の基盤となった。\n1996年、William McCuneの定理証明器EQPが、長年未解決だったロビンス予想を証明した。",
+    "advantages": [
+      "人間の介入なしに証明を探索できる",
+      "SAT/SMTソルバーはハードウェアやソフトウェアの検証で実用化されている"
+    ],
+    "disadvantages": [
+      "探索空間が膨大になるため、高度な数学の定理を自動で証明することは難しい",
+      "一階述語論理などの表現力の制約から、扱える問題の形式が限られる"
+    ],
+    "relatedTerms": [
+      "proof-assistant",
+      "formal-logic",
+      "deductive-reasoning",
+      "symbolic-ai",
+      "formal-verification"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "A Machine-Oriented Logic Based on the Resolution Principle",
+        "url": "https://doi.org/10.1145/321250.321253"
+      }
+    ]
+  },
+  {
+    "slug": "formal-verification",
+    "name": "形式検証",
+    "aliases": ["Formal Verification", "形式的検証"],
+    "tagline": "ソフトウェアやハードウェアが仕様を満たすことを、数学的な証明によって確かめる手法",
+    "category": "技術",
+    "tags": ["定理証明", "信頼性"],
+    "plainSummary": "プログラムや回路が正しく動くことを、テストではなく数学の証明で確かめる方法。",
+    "summary": "形式検証(Formal Verification)とは、システムの仕様を数理論理で厳密に記述し、ソフトウェアやハードウェアがその仕様を満たすことを数学的に証明する手法。\nテストが有限個の入力に対する動作しか確かめられないのに対し、形式検証は全ての入力・状態について性質が成り立つことを示せる。\n状態空間を網羅的に探索するモデル検査、SAT/SMTソルバーによる自動検証、定理証明支援系を使った対話的な証明などの方法がある。\nCPUの設計検証、OSカーネル(seL4)やCコンパイラ(CompCert)の正しさの証明、クラウドのアクセス制御ポリシーの検証などで実用化されている。\nAI分野では、LLMが生成したコードの正しさを保証する手段として、形式検証と組み合わせる研究が進んでいる。",
+    "history": "1969年、Tony Hoareがプログラムの正しさを論理的に証明するためのHoare論理を発表した。\n1981年、Edmund ClarkeとAllen Emerson、およびJean-Pierre QueilleとJoseph Sifakisがそれぞれモデル検査を提案した。\n2009年、OSマイクロカーネルseL4の機能的な正しさがIsabelle/HOLで証明された。",
+    "advantages": [
+      "テストでは見つけにくいコーナーケースの不具合も含め、仕様違反がないことを保証できる",
+      "航空・鉄道・半導体など、不具合のコストが大きい分野で信頼性を高められる"
+    ],
+    "disadvantages": [
+      "仕様の形式化と証明に大きな工数と専門知識が必要",
+      "証明できるのは記述した仕様に対する正しさだけで、仕様そのものの誤りは防げない"
+    ],
+    "relatedTerms": [
+      "proof-assistant",
+      "automated-theorem-proving",
+      "isabelle",
+      "rocq",
+      "lean"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "seL4",
+        "url": "https://sel4.systems/"
+      }
+    ]
+  },
+  {
+    "slug": "dependent-type",
+    "name": "依存型",
+    "aliases": ["Dependent Type", "依存型理論", "Dependent Type Theory"],
+    "tagline": "値に依存して決まる型を扱える型システム。命題や証明を型として表現できる",
+    "category": "技術",
+    "tags": ["定理証明", "知識"],
+    "plainSummary": "「長さ3のリスト」のように、具体的な値を含めて型を決められる仕組み。数学の命題を型として書けるため、証明の検証に使われる。",
+    "summary": "依存型(Dependent Type)とは、型が値に依存して決まる型システム。例えば「長さnのベクトル」のように、自然数nという値をパラメータに持つ型を定義できる。\n依存型を使うと「全ての自然数について〜が成り立つ」といった量化を含む数学的な命題を型として表現でき、その型を持つ項(プログラム)を構成することがそのまま命題の証明になる。\nこの性質により、依存型理論はLean・Rocq(旧Coq)・Agdaなどの定理証明支援系の論理的な基盤となっている。\nプログラミングでは、配列の範囲外アクセスがないことなどを型検査の段階で保証でき、IdrisやAgdaのように依存型を備えたプログラミング言語も存在する。",
+    "history": "1970年代初頭、Per Martin-Löfが依存型を中心とする直観主義型理論を提唱した。\n1988年、Thierry CoquandとGérard Huetが構成の計算(Calculus of Constructions)を発表し、これに帰納型を加えた体系がCoq(現Rocq)やLeanの基盤となった。",
+    "codeExamples": [
+      {
+        "title": "長さを型に持つベクトル(Lean 4)",
+        "language": "lean",
+        "code": "inductive Vec (α : Type) : Nat → Type where\n  | nil  : Vec α 0\n  | cons : α → Vec α n → Vec α (n + 1)"
+      }
+    ],
+    "advantages": [
+      "プログラムの性質や数学の命題を型として表現し、型検査で検証できる",
+      "実行前に多くの不具合を排除できる"
+    ],
+    "disadvantages": [
+      "型検査や型推論が複雑になり、プログラムを書く際の記述量が増える",
+      "使いこなすには型理論の知識が必要"
+    ],
+    "relatedTerms": [
+      "curry-howard-correspondence",
+      "proof-assistant",
+      "lean",
+      "rocq"
+    ],
+    "references": [
+      {
+        "type": "Documentation",
+        "label": "Theorem Proving in Lean 4",
+        "url": "https://lean-lang.org/theorem_proving_in_lean4/"
+      }
+    ]
+  },
+  {
+    "slug": "curry-howard-correspondence",
+    "name": "カリー＝ハワード対応",
+    "aliases": [
+      "Curry-Howard Correspondence",
+      "Curry-Howard同型対応",
+      "Propositions as Types"
+    ],
+    "tagline": "論理学の命題と証明が、プログラムの型とプログラムにそれぞれ対応するという関係",
+    "category": "技術",
+    "tags": ["定理証明", "知識"],
+    "plainSummary": "「数学の証明」と「プログラム」は実は同じ構造を持っている、という発見。この考え方により、プログラムの型チェックで証明を確かめられる。",
+    "summary": "カリー＝ハワード対応とは、論理学における命題と証明が、型付きラムダ計算における型とプログラムにそれぞれ対応するという関係。「命題は型、証明はプログラム」とも表現される。\n例えば「AならばB」という含意の命題はAからBへの関数型に、「AかつB」は直積型に対応し、命題の証明を書くことはその型を持つプログラムを書くことにあたる。\nこの対応により、プログラムの型検査を証明の検証として使えるようになり、Lean・Rocq(旧Coq)・Agdaなどの定理証明支援系の理論的な土台となっている。",
+    "history": "1934年、Haskell Curryがコンビネータ論理の型と論理式の対応を指摘した。\n1969年、William Howardが自然演繹と型付きラムダ計算の対応を論じた原稿をまとめ、1980年に出版された。",
+    "relatedTerms": [
+      "dependent-type",
+      "proof-assistant",
+      "formal-logic",
+      "lean"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Propositions as Types - Philip Wadler",
+        "url": "https://dl.acm.org/doi/10.1145/2699407"
+      }
+    ]
+  },
+  {
+    "slug": "mathlib",
+    "name": "Mathlib",
+    "aliases": ["mathlib4", "mathlib"],
+    "tagline": "Leanコミュニティが開発する、形式化された数学の統合ライブラリ",
+    "category": "技術",
+    "tags": ["定理証明", "知識"],
+    "plainSummary": "コンピュータで正しさを確認済みの数学の定義と定理を、みんなで集めた巨大なライブラリ。",
+    "summary": "Mathlibとは、定理証明支援系Lean向けにコミュニティが開発している、形式化された数学のライブラリ。\n代数・解析・位相・測度論・数論・圏論など、大学から研究レベルまでの幅広い分野の定義と定理が、1つのライブラリとして一貫した形で形式化されている。\n世界中の数学者・計算機科学者がGitHub上で共同開発しており、追加される定義や証明はレビューと継続的インテグレーションによる検証を経て取り込まれる。\nAIによる定理証明の研究では、Mathlibの定理が学習データや評価用の問題、証明を書く際に参照する前提知識として広く使われている。",
+    "history": "2017年、Lean 3向けにmathlibの開発が始まった。\n2023年、Lean 4への移植が完了し、Mathlib(mathlib4)として開発が続けられている。同年、Terence Taoらが多項式Freiman–Ruzsa予想の証明を数週間でLeanとMathlibを用いて形式化した。",
+    "advantages": [
+      "多くの分野の数学が単一のライブラリにまとまっており、分野をまたいだ定理を組み合わせて使える",
+      "全ての証明が機械的に検証されている"
+    ],
+    "disadvantages": [
+      "ライブラリが大規模なため、必要な定理を探すのに慣れが必要",
+      "開発が活発で、定理名や構成の変更に追従する手間がかかる"
+    ],
+    "relatedTerms": ["lean", "proof-assistant", "autoformalization"],
+    "references": [
+      {
+        "type": "GitHub",
+        "label": "leanprover-community/mathlib4",
+        "url": "https://github.com/leanprover-community/mathlib4"
+      },
+      {
+        "type": "Documentation",
+        "label": "Mathlib documentation",
+        "url": "https://leanprover-community.github.io/mathlib4_docs/"
+      }
+    ]
+  },
+  {
+    "slug": "rocq",
+    "name": "Rocq",
+    "aliases": ["Rocq Prover", "Coq"],
+    "tagline": "INRIAで開発された、依存型理論に基づく定理証明支援系。旧称Coq",
+    "category": "技術",
+    "tags": ["定理証明", "推論"],
+    "plainSummary": "フランスで生まれた、数学の証明やプログラムの正しさを確かめるための代表的な道具。以前はCoqと呼ばれていた。",
+    "summary": "Rocq(旧称Coq)は、フランス国立情報学自動制御研究所(INRIA)を中心に開発されている定理証明支援系。\n帰納型を備えた構成の計算(Calculus of Inductive Constructions)を論理的な基盤とし、仕様記述・プログラミング言語Gallinaで定義や命題を書き、タクティクを用いて対話的に証明を構成する。\n証明済みのプログラムをOCamlやHaskellのコードとして抽出する機能を持ち、検証済みCコンパイラCompCertなど、正しさを証明したソフトウェアの開発に使われてきた。\n数学の分野でも、四色定理やFeit–Thompsonの定理(奇数位数定理)の形式化で知られる。",
+    "history": "1984年、Thierry CoquandとGérard HuetがINRIAで開発を始め、1989年に最初のバージョンが公開された。\n2005年、Georges Gonthierらが四色定理の証明をCoqで形式化した。\n2013年、ACMソフトウェアシステム賞を受賞した。\n2025年、名称をCoqからRocq Proverに変更した。",
+    "advantages": [
+      "長い開発の歴史があり、プログラム検証分野での実績とライブラリが豊富",
+      "証明済みのプログラムを実行可能なコードとして抽出できる"
+    ],
+    "disadvantages": [
+      "数学ライブラリの規模や開発の勢いでは、近年はLean/Mathlibが先行している",
+      "改名に伴い、ドキュメントや資料でCoqとRocqの表記が混在している"
+    ],
+    "comparisons": [
+      {
+        "slug": "lean",
+        "note": "どちらも帰納型を持つ依存型理論に基づく定理証明支援系。Rocqはプログラム検証での実績が長く、Leanは大規模な数学ライブラリMathlibとAI研究での利用が多い"
+      }
+    ],
+    "relatedTerms": [
+      "proof-assistant",
+      "lean",
+      "isabelle",
+      "dependent-type",
+      "formal-verification"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "The Rocq Prover",
+        "url": "https://rocq-prover.org/"
+      },
+      {
+        "type": "GitHub",
+        "label": "rocq-prover/rocq",
+        "url": "https://github.com/rocq-prover/rocq"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "isabelle",
+    "name": "Isabelle",
+    "aliases": ["Isabelle/HOL"],
+    "tagline": "ケンブリッジ大学とミュンヘン工科大学で開発された汎用の定理証明支援系",
+    "category": "技術",
+    "tags": ["定理証明", "推論"],
+    "plainSummary": "高階論理を使って、数学の証明やソフトウェアの正しさを確かめる定理証明の道具。",
+    "summary": "Isabelleは、さまざまな論理体系を載せられる汎用の定理証明支援系で、高階論理(HOL)を用いるIsabelle/HOLが最も広く使われている。\n人間が読みやすい構造化された証明言語Isarを備え、数学の教科書に近い形で証明を記述できる。\nSledgehammerと呼ばれる機能で外部の自動定理証明器やSMTソルバーを呼び出し、証明の細部を自動で補完できる点が特徴。\nOSマイクロカーネルseL4の検証などに使われ、形式化された証明を集めたArchive of Formal Proofsが公開されている。\nLLMによる定理証明の研究でも、Leanと並んで評価環境として使われている。",
+    "history": "1986年、ケンブリッジ大学のLawrence PaulsonがIsabelleを発表した。その後、ミュンヘン工科大学のTobias Nipkowらとともに開発が続けられている。\n2009年、seL4マイクロカーネルの機能的な正しさがIsabelle/HOLで証明された。",
+    "advantages": [
+      "Sledgehammerにより外部の自動証明器を活用でき、証明の手間を減らせる",
+      "構造化された証明言語Isarにより、人間が読みやすい証明を書ける"
+    ],
+    "disadvantages": [
+      "依存型を持たないため、依存型で自然に書ける一部の数学的構成は記述しにくい"
+    ],
+    "relatedTerms": [
+      "proof-assistant",
+      "automated-theorem-proving",
+      "formal-verification",
+      "lean",
+      "rocq"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "Isabelle",
+        "url": "https://isabelle.in.tum.de/"
+      },
+      {
+        "type": "Official Website",
+        "label": "Archive of Formal Proofs",
+        "url": "https://www.isa-afp.org/"
+      }
+    ]
+  },
+  {
+    "slug": "autoformalization",
+    "name": "自動形式化",
+    "aliases": ["Autoformalization", "オートフォーマライゼーション"],
+    "tagline": "自然言語で書かれた数学の命題や証明を、定理証明支援系で扱える形式言語へ自動で変換する技術",
+    "category": "技術",
+    "tags": ["定理証明", "LLM"],
+    "plainSummary": "教科書や論文に普通の言葉で書かれた数学を、コンピュータが検証できる専用の言語へ自動で書き換える技術。",
+    "summary": "自動形式化(Autoformalization)とは、自然言語やLaTeXで書かれた数学の定義・命題・証明を、LeanやIsabelleなどの定理証明支援系で扱える形式言語に自動で変換する技術。\n人手による形式化は大きな労力を要するため、自動形式化が実現すれば、既存の数学文献を大規模に形式化して検証したり、AIによる定理証明の学習データを大量に作ったりできる。\n近年はLLMを用いた手法が中心で、競技数学の問題をLLMで形式化し、それを強化学習の問題集として使う手法がAlphaProofなどで採用されている。\n一方、変換結果が構文的に正しくても元の命題と意味が一致しているかは自動で判定しにくく、形式化の正確さの評価が課題とされる。",
+    "history": "2020年、Christian Szegedyが自動形式化を汎用的なAIに向けた有望な方向性として論じた。\n2022年、Yuhuai Wuらが、LLMを用いて競技数学の問題をIsabelle/HOLへ形式化できることを示した。",
+    "disadvantages": [
+      "生成された形式的な命題が元の意味を正しく表しているかを自動で確かめにくい",
+      "Mathlibなどのライブラリに存在しない概念を含む命題は変換が難しい"
+    ],
+    "relatedTerms": [
+      "lean",
+      "mathlib",
+      "alphaproof",
+      "proof-assistant",
+      "synthetic-data"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Autoformalization with Large Language Models",
+        "url": "https://arxiv.org/abs/2205.12615"
+      }
+    ]
+  },
+  {
+    "slug": "alphaproof",
+    "name": "AlphaProof",
+    "tagline": "Google DeepMindが開発した、Leanで形式的な証明を生成する強化学習ベースの数学AI",
+    "category": "モデル",
+    "tags": ["定理証明", "強化学習"],
+    "plainSummary": "数学オリンピックの問題を解き、その証明をコンピュータで検証できる形で書き出すGoogle DeepMindのAI。",
+    "summary": "AlphaProofは、Google DeepMindが開発した数学の定理証明システム。証明をLeanの形式言語で生成するため、出力された証明の正しさをLeanで機械的に検証できる。\n囲碁のAlphaZeroと同様の強化学習の枠組みを用い、事前学習済みの言語モデルを、Leanの検証結果をもとに訓練する。訓練用の問題として、自然言語の数学の問題をGeminiで大量にLeanへ自動形式化して使った。\n2024年の国際数学オリンピック(IMO)では、幾何問題を担当したAlphaGeometry 2と組み合わせて6問中4問を解き、銀メダル相当の成績を収めた。ただし、問題は人手でLeanに形式化して与えられ、一部の問題の解答には数日を要した。",
+    "history": "2024年7月、Google DeepMindがAlphaProofを発表し、AlphaGeometry 2とあわせてIMO 2024で銀メダル相当の成績を収めたことを公表した。",
+    "relatedTerms": [
+      "lean",
+      "alphageometry",
+      "autoformalization",
+      "alphago",
+      "reinforcement-learning",
+      "gemini"
+    ],
+    "comparisons": [
+      {
+        "slug": "alphageometry",
+        "note": "AlphaGeometryが幾何問題に特化し独自の記号推論エンジンを使うのに対し、AlphaProofは代数・数論などを対象にLeanで証明を生成する"
+      }
+    ],
+    "references": [
+      {
+        "type": "Blog",
+        "label": "AI achieves silver-medal standard solving International Mathematical Olympiad problems - Google DeepMind",
+        "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/"
+      }
+    ]
+  },
+  {
+    "slug": "alphageometry",
+    "name": "AlphaGeometry",
+    "tagline": "言語モデルと記号推論エンジンを組み合わせ、数学オリンピックの幾何問題を解くGoogle DeepMindのAI",
+    "category": "モデル",
+    "tags": ["定理証明", "推論"],
+    "plainSummary": "補助線のアイデアをAIが考え、論理的な推論はルールに基づくプログラムが担うことで、難しい幾何の証明問題を解くシステム。",
+    "summary": "AlphaGeometryは、Google DeepMindが開発した、国際数学オリンピック(IMO)レベルの平面幾何の問題を解くシステム。\n言語モデルが補助点や補助線の追加といった発想を提案し、記号推論エンジンがその構成をもとに演繹的に証明を進めるという、ニューロシンボリックな構成をとる。\n言語モデルの学習には人間の証明データを使わず、記号推論エンジンで生成した約1億件の合成データを用いた。\nIMOの幾何問題30問のベンチマークで25問を解き、従来の最良手法(10問)を大きく上回った。後継のAlphaGeometry 2は、2024年のIMOでAlphaProofとともに使われた。",
+    "history": "2024年1月、Trinhらが論文「Solving olympiad geometry without human demonstrations」をNatureで発表した。\n2024年7月、改良版のAlphaGeometry 2がIMO 2024の幾何問題を解いたことが公表された。",
+    "advantages": [
+      "人間の証明データを使わず、合成データだけで学習できる",
+      "記号推論エンジンが証明を構成するため、出力される証明を人間が検証できる"
+    ],
+    "disadvantages": [
+      "対象が平面幾何に限られ、他分野の問題には直接適用できない"
+    ],
+    "relatedTerms": [
+      "alphaproof",
+      "neuro-symbolic-ai",
+      "synthetic-data",
+      "deductive-reasoning"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Solving olympiad geometry without human demonstrations",
+        "url": "https://www.nature.com/articles/s41586-023-06747-5"
+      },
+      {
+        "type": "GitHub",
+        "label": "google-deepmind/alphageometry",
+        "url": "https://github.com/google-deepmind/alphageometry"
+      }
+    ]
+  },
+  {
+    "slug": "minif2f",
+    "name": "miniF2F",
+    "tagline": "数学オリンピックなどの問題を複数の定理証明支援系で形式化した、定理証明AIのベンチマーク",
+    "category": "評価",
+    "tags": ["定理証明", "ベンチマーク"],
+    "plainSummary": "数学コンテストの問題を、コンピュータが検証できる形式で書いた問題集。AIの証明能力を比べるために使われる。",
+    "summary": "miniF2Fは、AMC・AIME・IMOなどの数学コンテストや、MATHデータセットから集めた488問を、LeanやIsabelleなど複数の定理証明支援系向けに形式化したベンチマーク。\n問題は検証用と評価用に244問ずつ分かれている。モデルの生成した形式的な証明について、定理証明支援系の検証を通るかどうかで正答を判定する。\n証明の正誤を機械的に判定できるため、自然言語の解答を採点するベンチマークと異なり、途中の論理の誤りも見逃さずに評価できる。\nDeepSeek-Proverなど、LLMベースの定理証明モデルの性能比較で標準的に使われている。",
+    "history": "2021年、OpenAIのKunhao Zheng・Jesse Michael Han・Stanislas Poluが論文で発表した。",
+    "advantages": [
+      "証明の正しさを定理証明支援系で機械的に判定できる",
+      "複数の定理証明支援系で同じ問題を扱え、システム間の比較ができる"
+    ],
+    "disadvantages": [
+      "問題数が少なく、上位モデルの正答率の上昇によって性能差を測りにくくなっている",
+      "競技数学に偏っており、研究レベルの数学の能力は測れない"
+    ],
+    "relatedTerms": ["benchmark", "lean", "isabelle", "deepseek-prover"],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "MiniF2F: a cross-system benchmark for formal Olympiad-level mathematics",
+        "url": "https://arxiv.org/abs/2109.00110"
+      },
+      {
+        "type": "GitHub",
+        "label": "openai/miniF2F",
+        "url": "https://github.com/openai/miniF2F"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "deepseek-prover",
+    "name": "DeepSeek-Prover",
+    "tagline": "DeepSeekが公開した、Lean 4の形式的な証明を生成するオープンウェイトの定理証明モデル",
+    "category": "モデル",
+    "tags": ["定理証明", "オープンウェイト", "強化学習"],
+    "plainSummary": "数学の証明を、Leanというコンピュータが検証できる言語で書くことに特化したDeepSeekのAI。",
+    "summary": "DeepSeek-Proverは、中国のDeepSeekが開発した、Lean 4の形式的な証明を生成するLLMのシリーズで、モデルの重みが公開されている。\n自然言語の問題をLeanへ自動形式化して大量の学習データを作り、生成した証明がLeanの検証を通るかを報酬として強化学習を行う。\n2025年4月公開のDeepSeek-Prover-V2では、大きな定理を補題に分解して証明する手法を取り入れ、671Bパラメータのモデルが、miniF2Fの評価用問題で88.9%の正答率を報告した。",
+    "history": "2024年5月、DeepSeek-Prover(V1)が発表された。\n2024年8月、定理証明支援系からのフィードバックを用いた強化学習とモンテカルロ木探索を取り入れたDeepSeek-Prover-V1.5が公開された。\n2025年4月、DeepSeek-Prover-V2が公開された。",
+    "relatedTerms": [
+      "deepseek",
+      "lean",
+      "minif2f",
+      "autoformalization",
+      "rlvr",
+      "monte-carlo-tree-search"
+    ],
+    "references": [
+      {
+        "type": "GitHub",
+        "label": "deepseek-ai/DeepSeek-Prover-V2",
+        "url": "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+      },
+      {
+        "type": "Research Paper",
+        "label": "DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search",
+        "url": "https://arxiv.org/abs/2408.08152"
+      }
+    ],
+    "updatedAt": "2026-12-11"
   }
 ]
