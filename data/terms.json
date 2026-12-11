@@ -24081,7 +24081,8 @@
     "relatedTerms": [
       "model-extraction",
       "membership-inference",
-      "post-quantum-cryptography"
+      "post-quantum-cryptography",
+      "aes"
     ],
     "faq": [
       {
@@ -26401,7 +26402,8 @@
       "differential-privacy",
       "privacy-preserving-learning",
       "responsible-ai",
-      "post-quantum-cryptography"
+      "post-quantum-cryptography",
+      "lattice-based-cryptography"
     ],
     "references": [
       {
@@ -31572,9 +31574,28 @@
       {
         "slug": "homomorphic-encryption",
         "note": "同型暗号が暗号化したまま計算できる機能を提供する方式なのに対し、耐量子暗号は量子コンピュータによる解読への耐性を目的とする。現在の主要な完全準同型暗号は格子問題に基づくため、耐量子性も備えるとされる"
+      },
+      {
+        "slug": "quantum-key-distribution",
+        "note": "量子鍵配送が量子力学の性質を使い専用設備で鍵を共有するのに対し、耐量子暗号は既存のコンピュータとネットワーク上でソフトウェアとして動作する"
       }
     ],
-    "relatedTerms": ["homomorphic-encryption", "side-channel-attack"],
+    "relatedTerms": [
+      "homomorphic-encryption",
+      "side-channel-attack",
+      "lattice-based-cryptography",
+      "hash-based-signature",
+      "code-based-cryptography",
+      "multivariate-cryptography",
+      "ml-kem",
+      "ml-dsa",
+      "slh-dsa",
+      "rsa-cryptography",
+      "elliptic-curve-cryptography",
+      "shor-algorithm",
+      "grover-algorithm",
+      "quantum-key-distribution"
+    ],
     "faq": [
       {
         "question": "量子コンピュータはすでに今の暗号を破れるのか？",
@@ -31613,5 +31634,489 @@
       }
     ],
     "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "lattice-based-cryptography",
+    "name": "格子暗号",
+    "aliases": ["Lattice-based Cryptography", "格子ベース暗号"],
+    "tagline": "高次元の格子上の問題が解きにくいことを安全性の根拠とする暗号方式の総称",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "点が規則正しく並んだ高次元の空間で、ある点に最も近い点を探すような難しい問題を利用した暗号。量子コンピュータでも解きにくいと考えられている。",
+    "summary": "格子暗号とは、格子(多次元空間で点が規則的に並んだ集合)に関する計算問題の困難性を安全性の根拠とする暗号方式の総称。\n代表的な問題として、格子上で原点に最も近い点を探す最短ベクトル問題(SVP)や、ノイズを加えた連立一次方程式から秘密を求めるLWE(Learning With Errors)問題がある。\nこれらの問題は量子コンピュータでも多項式時間で解く方法が知られていないため、耐量子暗号の有力な候補とされ、NISTが標準化したML-KEMとML-DSAはいずれも格子暗号に属する。\n鍵カプセル化・署名だけでなく、暗号化したまま計算できる完全準同型暗号の多くも格子問題に基づいて構成されている。",
+    "history": "1996年、Miklós Ajtaiが格子問題の最悪時の困難性と平均時の困難性を結び付ける結果を発表し、格子を暗号に用いる理論的な基盤を示した。\n同時期にHoffstein・Pipher・SilvermanがNTRU暗号を考案した。\n2005年、Oded RegevがLWE問題とそれに基づく公開鍵暗号を発表した。\n2024年、Module-LWE問題などに基づくML-KEM(FIPS 203)とML-DSA(FIPS 204)がNISTの標準として公開された。",
+    "advantages": [
+      "量子コンピュータに対しても安全と考えられている",
+      "耐量子暗号の中では鍵・暗号文・署名のサイズと処理速度のバランスがよい",
+      "鍵交換・署名・完全準同型暗号など、多様な暗号機能を構成できる"
+    ],
+    "disadvantages": [
+      "RSA暗号や楕円曲線暗号に比べると、公開鍵や暗号文のサイズは大きい",
+      "安全なパラメータの選び方が攻撃手法の研究に左右され、評価が複雑になる"
+    ],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "ml-kem",
+      "ml-dsa",
+      "homomorphic-encryption"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "On Lattices, Learning with Errors, Random Linear Codes, and Cryptography",
+        "url": "https://dl.acm.org/doi/10.1145/1060590.1060603"
+      }
+    ]
+  },
+  {
+    "slug": "hash-based-signature",
+    "name": "ハッシュベース署名",
+    "aliases": ["Hash-based Signature", "ハッシュベース署名方式"],
+    "tagline": "ハッシュ関数の安全性だけを根拠に構成されるデジタル署名方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "ハッシュ関数という基本的な部品だけで作る電子署名。仕組みの前提が少ないため、量子コンピュータに対しても安全性を見積もりやすい。",
+    "summary": "ハッシュベース署名とは、ハッシュ関数の一方向性や衝突困難性だけを安全性の根拠とするデジタル署名方式。\n1つの鍵で1回だけ署名できるワンタイム署名を基本部品とし、多数のワンタイム署名の公開鍵をMerkle木(ハッシュ木)でまとめることで、1つの公開鍵で多数の署名を発行できるようにする。\n使用済みのワンタイム鍵を記録する必要があるステートフル方式(XMSS・LMS)と、状態管理を不要にしたステートレス方式(SPHINCS+を標準化したSLH-DSA)がある。\n数論的な問題に依存しないため、量子コンピュータの影響はハッシュ関数に対するGroverのアルゴリズム程度に限られ、安全性の前提が最も保守的な耐量子署名とされる。",
+    "history": "1979年、Leslie Lamportがハッシュ関数を用いたワンタイム署名を提案し、同時期にRalph MerkleがMerkle木を用いて多数の署名を扱う構成を考案した。\n2018年にXMSSがRFC 8391、2019年にLMSがRFC 8554として公開された。\n2015年に発表されたSPHINCSを改良したSPHINCS+が、2024年にSLH-DSA(FIPS 205)としてNISTの標準になった。",
+    "advantages": [
+      "安全性の根拠がハッシュ関数だけで、前提となる仮定が少ない",
+      "公開鍵のサイズが小さい"
+    ],
+    "disadvantages": [
+      "署名のサイズが大きく、ステートレス方式では数KB〜数十KBになる",
+      "ステートフル方式では使用済み鍵の管理を誤ると安全性が失われる",
+      "格子暗号の署名方式に比べて署名生成が遅い"
+    ],
+    "comparisons": [
+      {
+        "slug": "lattice-based-cryptography",
+        "note": "格子暗号の署名が性能とサイズのバランスに優れるのに対し、ハッシュベース署名は署名が大きく遅い代わりに安全性の前提が少ない"
+      }
+    ],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "slh-dsa",
+      "grover-algorithm"
+    ],
+    "references": [
+      {
+        "type": "RFC",
+        "label": "RFC 8391: XMSS: eXtended Merkle Signature Scheme",
+        "url": "https://www.rfc-editor.org/rfc/rfc8391"
+      },
+      {
+        "type": "RFC",
+        "label": "RFC 8554: Leighton-Micali Hash-Based Signatures",
+        "url": "https://www.rfc-editor.org/rfc/rfc8554"
+      }
+    ]
+  },
+  {
+    "slug": "code-based-cryptography",
+    "name": "符号ベース暗号",
+    "aliases": ["Code-based Cryptography", "符号暗号"],
+    "tagline": "誤り訂正符号の復号問題が解きにくいことを安全性の根拠とする暗号方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "わざと誤りを混ぜたデータから元のデータを復元する難しさを利用した暗号。正しい鍵を持つ人だけが誤りを取り除ける。",
+    "summary": "符号ベース暗号とは、誤り訂正符号を利用し、構造を隠した符号語に誤りを加えたデータから元のメッセージを求める問題(一般の線形符号の復号問題)の困難性を安全性の根拠とする暗号方式。\n秘密鍵を持つ受信者は符号の構造を知っているため高速に誤りを訂正できるが、公開鍵しか持たない攻撃者には一般の線形符号として扱うしかなく、復号が難しくなる。\n40年以上にわたって解析されてきたMcEliece暗号が代表例で、量子コンピュータでも効果的な攻撃が知られていないため耐量子暗号の候補とされる。\nNISTの標準化ではClassic McEliece・BIKE・HQCが鍵カプセル化方式の候補として評価され、2025年にHQCが追加の標準化対象に選ばれた。",
+    "history": "1978年、Robert McElieceがGoppa符号を用いた公開鍵暗号を発表した。\n1986年、Harald NiederreiterがMcEliece暗号の双対となる方式を提案した。\n2025年、NISTがML-KEMを補完する鍵カプセル化方式としてHQCを標準化対象に選定した。",
+    "advantages": [
+      "McEliece暗号は長年の解析に耐えており、安全性に関する信頼度が高い",
+      "方式によっては暗号化・復号を高速に処理できる"
+    ],
+    "disadvantages": [
+      "Classic McElieceの公開鍵は数百KB〜1MB程度と大きい",
+      "鍵を小さくする目的で符号へ構造を持たせると、その構造を突く攻撃を受ける場合がある"
+    ],
+    "relatedTerms": ["post-quantum-cryptography", "lattice-based-cryptography"],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "Classic McEliece",
+        "url": "https://classic.mceliece.org/"
+      }
+    ]
+  },
+  {
+    "slug": "multivariate-cryptography",
+    "name": "多変数多項式暗号",
+    "aliases": ["Multivariate Cryptography", "多変数公開鍵暗号", "MPKC"],
+    "tagline": "有限体上の多変数連立二次方程式を解く問題の困難性を安全性の根拠とする暗号方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "たくさんの変数を含む二次方程式の組を解く難しさを利用した暗号。主に電子署名に使われる。",
+    "summary": "多変数多項式暗号とは、有限体上の多変数の連立二次方程式を解く問題(MQ問題)がNP困難であることを利用した公開鍵暗号方式。\n秘密鍵として解きやすい構造を持つ方程式系を作り、それを線形変換で隠したものを公開鍵として公開する。\n主に署名方式として研究されている。署名サイズが小さく検証も速いが、公開鍵は大きくなりやすい。\nNIST標準化の第3ラウンドまで残ったRainbowが2022年に解読されるなど、隠した構造を突く攻撃が見つかってきた歴史があり、現在はUOV(Unbalanced Oil and Vinegar)系の方式が中心に研究されている。",
+    "history": "1988年、松本勉と今井秀樹が多変数多項式を用いた公開鍵暗号(C*)を発表した。この方式は1995年にJacques Patarinによって解読された。\n1999年、Kipnis・Patarin・GoubinがUOV署名を提案した。\n2022年、Ward BeullensがNIST標準化の最終候補だったRainbowに対し、ノートPCで週末程度の計算量で秘密鍵を復元する攻撃を発表した。",
+    "advantages": [
+      "署名サイズが小さく、署名の検証が高速",
+      "量子コンピュータでもMQ問題を多項式時間で解く方法は知られていない"
+    ],
+    "disadvantages": [
+      "公開鍵のサイズが数十KB以上と大きくなりやすい",
+      "秘密鍵の構造を隠す仕組みに対する攻撃で、多くの方式が解読されてきた"
+    ],
+    "relatedTerms": ["post-quantum-cryptography", "hash-based-signature"],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Breaking Rainbow Takes a Weekend on a Laptop",
+        "url": "https://eprint.iacr.org/2022/214"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "ml-kem",
+    "name": "ML-KEM",
+    "aliases": [
+      "Module-Lattice-Based Key-Encapsulation Mechanism",
+      "CRYSTALS-Kyber",
+      "Kyber",
+      "FIPS 203"
+    ],
+    "tagline": "NISTがFIPS 203として標準化した、格子暗号に基づく耐量子の鍵カプセル化方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "通信の暗号化に使う共通の鍵を、量子コンピュータにも破られにくい方法で相手と共有するための仕組み。",
+    "summary": "ML-KEM(Module-Lattice-Based Key-Encapsulation Mechanism)は、CRYSTALS-Kyberを基にNISTがFIPS 203として標準化した鍵カプセル化方式(KEM)。\n公開鍵を使って共有秘密を暗号化(カプセル化)して送り、受信者が秘密鍵で取り出すことで、通信の両端で同じ共通鍵を得る。従来の楕円曲線Diffie-Hellman鍵交換の置き換えにあたる。\n安全性はModule-LWE問題の困難性に基づき、強度に応じてML-KEM-512・ML-KEM-768・ML-KEM-1024の3つのパラメータセットが定義されている。\nTLSでは従来のX25519と組み合わせたハイブリッド鍵交換(X25519MLKEM768)として、主要なWebブラウザやCDNで導入が進んでいる。",
+    "history": "2017年、CRYSTALS-KyberがNIST耐量子暗号標準化の第1ラウンドに提出された。\n2022年、NISTが鍵カプセル化方式の標準化対象としてKyberを選定した。\n2024年8月、ML-KEMとしてFIPS 203が公開された。同年、Google ChromeがTLSのハイブリッド鍵交換をKyberからML-KEMに切り替えた。\n2025年、OpenSSH 10.0がML-KEMを用いたハイブリッド鍵交換をデフォルトにした。",
+    "advantages": [
+      "鍵生成・カプセル化・復号の処理が高速",
+      "公開鍵・暗号文が1〜2KB程度で、耐量子暗号の中では小さい",
+      "NISTの正式な標準であり、主要な暗号ライブラリが対応している"
+    ],
+    "disadvantages": [
+      "X25519の公開鍵(32バイト)に比べるとサイズが大きく、通信量が増える",
+      "格子暗号という単一の数学的仮定に依存するため、HQCなど別系統の方式で補完する方針が取られている"
+    ],
+    "comparisons": [
+      {
+        "slug": "elliptic-curve-cryptography",
+        "note": "楕円曲線Diffie-Hellman鍵交換はShorのアルゴリズムで破られるが、ML-KEMは量子コンピュータに対しても安全とされる。移行期には両者を組み合わせたハイブリッド方式が使われる"
+      }
+    ],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "lattice-based-cryptography",
+      "ml-dsa",
+      "elliptic-curve-cryptography"
+    ],
+    "references": [
+      {
+        "type": "Specification",
+        "label": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "type": "Official Website",
+        "label": "CRYSTALS-Kyber",
+        "url": "https://pq-crystals.org/kyber/"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "ml-dsa",
+    "name": "ML-DSA",
+    "aliases": [
+      "Module-Lattice-Based Digital Signature Algorithm",
+      "CRYSTALS-Dilithium",
+      "Dilithium",
+      "FIPS 204"
+    ],
+    "tagline": "NISTがFIPS 204として標準化した、格子暗号に基づく耐量子のデジタル署名方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "量子コンピュータが登場しても偽造されにくい電子署名の標準方式。",
+    "summary": "ML-DSA(Module-Lattice-Based Digital Signature Algorithm)は、CRYSTALS-Dilithiumを基にNISTがFIPS 204として標準化したデジタル署名方式。\nModule-LWE問題とModule-SIS問題の困難性を安全性の根拠とし、RSA署名やECDSAなど、Shorのアルゴリズムで破られる従来の署名方式の置き換えを想定している。\n強度に応じてML-DSA-44・ML-DSA-65・ML-DSA-87の3つのパラメータセットが定義され、ML-DSA-44では公開鍵が1,312バイト、署名が2,420バイトとなる。\nNISTは汎用の耐量子署名としてML-DSAを第一の選択肢に位置付けており、証明書やソフトウェア署名への導入が検討されている。",
+    "history": "2017年、CRYSTALS-DilithiumがNIST耐量子暗号標準化の第1ラウンドに提出された。\n2022年、NISTが署名方式の標準化対象としてDilithiumを選定した。\n2024年8月、ML-DSAとしてFIPS 204が公開された。",
+    "advantages": [
+      "署名生成・検証が高速",
+      "浮動小数点演算を必要とせず、実装しやすい",
+      "NISTの正式な標準であり、主要な暗号ライブラリが対応している"
+    ],
+    "disadvantages": [
+      "ECDSAなどに比べて公開鍵・署名が数十倍大きく、証明書チェーンのサイズが増える"
+    ],
+    "comparisons": [
+      {
+        "slug": "slh-dsa",
+        "note": "ML-DSAが格子暗号に基づき高速で署名も比較的小さいのに対し、SLH-DSAはハッシュ関数のみに依存し、署名が大きく遅い代わりに安全性の前提が少ない"
+      }
+    ],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "lattice-based-cryptography",
+      "ml-kem",
+      "slh-dsa"
+    ],
+    "references": [
+      {
+        "type": "Specification",
+        "label": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/204/final"
+      },
+      {
+        "type": "Official Website",
+        "label": "CRYSTALS-Dilithium",
+        "url": "https://pq-crystals.org/dilithium/"
+      }
+    ]
+  },
+  {
+    "slug": "slh-dsa",
+    "name": "SLH-DSA",
+    "aliases": [
+      "Stateless Hash-Based Digital Signature Algorithm",
+      "SPHINCS+",
+      "FIPS 205"
+    ],
+    "tagline": "NISTがFIPS 205として標準化した、ハッシュ関数のみに基づくステートレスな耐量子署名方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "ハッシュ関数だけを使って作られた、量子コンピュータに強い電子署名の標準方式。",
+    "summary": "SLH-DSA(Stateless Hash-Based Digital Signature Algorithm)は、SPHINCS+を基にNISTがFIPS 205として標準化したハッシュベース署名方式。\nワンタイム署名・数回署名(FORS)・Merkle木を多層に組み合わせた構造により、XMSSやLMSのような使用済み鍵の状態管理を不要にしている。\nハッシュ関数にはSHA-2またはSHAKEを用い、強度(128/192/256ビット相当)と、署名サイズを小さくする「s」・署名生成を速くする「f」の組み合わせで12のパラメータセットが定義されている。\n格子暗号のような数論的な仮定に依存しないため、ML-DSAに問題が見つかった場合の代替として位置付けられている。",
+    "history": "2015年、Bernsteinらがステートレスなハッシュベース署名SPHINCSを発表した。\n2017年、改良版のSPHINCS+がNISTの耐量子暗号標準化プロジェクトへ提出され、2022年に標準化対象として選定された。\n2024年8月、SLH-DSAとしてFIPS 205が公開された。",
+    "advantages": [
+      "安全性の根拠がハッシュ関数だけで、前提となる仮定が少ない",
+      "ステートフルなハッシュベース署名と異なり、鍵の状態を管理する必要がない",
+      "公開鍵が32〜64バイトと小さい"
+    ],
+    "disadvantages": ["署名が約8KB〜50KBと大きい", "署名生成がML-DSAより遅い"],
+    "relatedTerms": [
+      "post-quantum-cryptography",
+      "hash-based-signature",
+      "ml-dsa"
+    ],
+    "references": [
+      {
+        "type": "Specification",
+        "label": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/205/final"
+      },
+      {
+        "type": "Official Website",
+        "label": "SPHINCS+",
+        "url": "https://sphincs.org/"
+      }
+    ]
+  },
+  {
+    "slug": "rsa-cryptography",
+    "name": "RSA暗号",
+    "aliases": ["RSA", "RSA Cryptosystem"],
+    "tagline": "大きな合成数の素因数分解が難しいことを安全性の根拠とする公開鍵暗号",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "大きな数を素数の掛け算に分解するのが難しいことを利用した、代表的な公開鍵暗号。量子コンピュータが実用化されると解読されると考えられている。",
+    "summary": "RSA暗号は、2つの大きな素数の積を公開鍵の一部とし、その素因数分解が古典コンピュータでは現実的な時間で行えないことを安全性の根拠とする公開鍵暗号方式。名称は考案者Rivest・Shamir・Adlemanの頭文字に由来する。\n暗号化とデジタル署名の両方に使え、TLS証明書・電子メール署名・ソフトウェア署名など、インターネットの基盤で長く使われてきた。\n現在は2,048ビット以上の鍵長が推奨されているが、量子コンピュータ上のShorのアルゴリズムを使うと素因数分解を多項式時間で行えるため、大規模な量子コンピュータが実現すると鍵長を伸ばしても安全性を保てない。\nこのため、NISTなどは耐量子暗号への計画的な移行を求めている。",
+    "history": "1977年、Ron Rivest・Adi Shamir・Leonard AdlemanがRSA暗号を考案し、1978年に論文として発表した。\nなお、英国GCHQのClifford Cocksが1973年に同等の方式を考案していたことが、1997年の機密解除で明らかになった。\n2000年、米国でのRSA暗号の特許が期限切れとなった。\n1994年に発表されたShorのアルゴリズムにより、量子コンピュータで解読できることが示された。",
+    "advantages": [
+      "暗号化と署名の両方に使え、長年の利用実績がある",
+      "署名の検証が高速"
+    ],
+    "disadvantages": [
+      "Shorのアルゴリズムにより、大規模な量子コンピュータで解読される",
+      "同等の安全性を得るのに楕円曲線暗号より長い鍵が必要"
+    ],
+    "comparisons": [
+      {
+        "slug": "elliptic-curve-cryptography",
+        "note": "楕円曲線暗号は256ビット程度の鍵でRSA暗号の3,072ビット鍵と同等の安全性を得られる。どちらもShorのアルゴリズムで破られる点は共通"
+      }
+    ],
+    "relatedTerms": [
+      "elliptic-curve-cryptography",
+      "shor-algorithm",
+      "post-quantum-cryptography",
+      "homomorphic-encryption"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems",
+        "url": "https://dl.acm.org/doi/10.1145/359340.359342"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "elliptic-curve-cryptography",
+    "name": "楕円曲線暗号",
+    "aliases": ["ECC", "Elliptic Curve Cryptography"],
+    "tagline": "楕円曲線上の離散対数問題の困難性を安全性の根拠とする公開鍵暗号",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "楕円曲線という図形の上での計算を利用した公開鍵暗号。RSA暗号より短い鍵で同じ強さを得られる。",
+    "summary": "楕円曲線暗号(ECC)は、有限体上の楕円曲線の点がなす群における離散対数問題の困難性を安全性の根拠とする公開鍵暗号の総称。\n鍵交換のECDH、デジタル署名のECDSA・EdDSA(Ed25519など)が代表的で、TLS・SSH・暗号資産・スマートフォンの認証など幅広く使われている。\n256ビット程度の鍵でRSA暗号の3,072ビット鍵と同等の安全性が得られるため、鍵・署名が小さく計算も軽い。\n一方、Shorのアルゴリズムは楕円曲線上の離散対数問題も多項式時間で解けるため、量子コンピュータに対してはRSA暗号と同様に安全ではなく、耐量子暗号への移行対象となっている。",
+    "history": "1985年、Neal KoblitzとVictor Millerがそれぞれ独立に楕円曲線を用いた暗号を提案した。\n2000年代にECDSAやECDHが標準化され、TLSなどで広く採用された。\n2006年にDaniel J. BernsteinがCurve25519を発表し、2011年には署名方式Ed25519が発表された。",
+    "advantages": [
+      "RSA暗号より短い鍵で同等の安全性が得られ、鍵・署名が小さい",
+      "計算量が少なく、組み込み機器やモバイル端末でも扱いやすい"
+    ],
+    "disadvantages": [
+      "Shorのアルゴリズムにより、大規模な量子コンピュータで解読される",
+      "曲線やパラメータの選び方、乱数の扱いを誤ると秘密鍵が漏えいする"
+    ],
+    "relatedTerms": [
+      "rsa-cryptography",
+      "shor-algorithm",
+      "ml-kem",
+      "post-quantum-cryptography"
+    ],
+    "references": [
+      {
+        "type": "RFC",
+        "label": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8032"
+      }
+    ]
+  },
+  {
+    "slug": "aes",
+    "name": "AES",
+    "aliases": ["Advanced Encryption Standard", "Rijndael", "FIPS 197"],
+    "tagline": "NISTが標準化した、128ビットのブロック単位でデータを暗号化する共通鍵暗号",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ"],
+    "plainSummary": "暗号化と復号に同じ鍵を使う、世界で最も広く使われている暗号。256ビットの鍵を使えば量子コンピュータに対しても安全とされる。",
+    "summary": "AES(Advanced Encryption Standard)は、NISTがFIPS 197として標準化した共通鍵ブロック暗号。DaemenとRijmenが設計したRijndaelを基にしている。\n128ビットのブロック単位でデータを暗号化し、鍵長は128・192・256ビットの3種類で、それぞれ10・12・14ラウンドの変換を施す。\nTLS・ディスク暗号化・無線LANなどで標準的に使われ、GCMなどの暗号利用モードと組み合わせて認証付き暗号として用いられることが多い。\n量子コンピュータ上のGroverのアルゴリズムは鍵の総当たり探索を高速化し、実効的な安全性を鍵長の半分程度に下げるとされるが、AES-256を使えば十分な安全性が残ると考えられている。",
+    "history": "1997年、NISTがDESに代わる新しい暗号標準の公募を開始した。\n2000年、候補の中からRijndaelが選定された。\n2001年、AESとしてFIPS 197が公開された。",
+    "advantages": [
+      "長年の解析を経ても実用的な攻撃が見つかっていない",
+      "多くのCPUが専用命令を備えており、高速に処理できる",
+      "AES-256は量子コンピュータに対しても十分な安全性を持つとされる"
+    ],
+    "disadvantages": [
+      "共通鍵暗号であるため、鍵の共有には公開鍵暗号など別の仕組みが必要",
+      "ソフトウェア実装によってはキャッシュタイミング攻撃などのサイドチャネル攻撃を受けやすい"
+    ],
+    "relatedTerms": [
+      "grover-algorithm",
+      "post-quantum-cryptography",
+      "side-channel-attack"
+    ],
+    "references": [
+      {
+        "type": "Specification",
+        "label": "FIPS 197: Advanced Encryption Standard (AES)",
+        "url": "https://csrc.nist.gov/pubs/fips/197/final"
+      }
+    ]
+  },
+  {
+    "slug": "quantum-key-distribution",
+    "name": "量子鍵配送",
+    "aliases": ["QKD", "Quantum Key Distribution"],
+    "tagline": "光子などの量子状態を使い、盗聴を検知しながら共通鍵を共有する方式",
+    "category": "技術",
+    "tags": ["暗号", "セキュリティ", "量子コンピューティング"],
+    "plainSummary": "光の粒の性質を利用して、盗み見されたら分かる形で暗号の鍵を受け渡す技術。専用の通信設備が必要になる。",
+    "summary": "量子鍵配送(QKD)とは、光子の偏光や位相などの量子状態に情報を載せて送り、送受信者の間で共通鍵を共有する方式。\n量子状態は測定すると変化するという性質を利用するため、盗聴者が途中で情報を読み取ると誤り率の上昇として検知でき、安全性は計算問題の困難性ではなく物理法則に基づく。\n代表的なプロトコルにBB84やE91がある。\n一方、専用の光ファイバーや衛星通信などの設備が必要で、通信距離が限られるため長距離では中継ノードを信頼する必要がある。また、相手の認証には別途デジタル署名などが必要になる。\nこうした制約から、米国NSAや英国NCSCなどは、ソフトウェアで実装できる耐量子暗号への移行を優先する立場を示している。",
+    "history": "1984年、Charles BennettとGilles BrassardがBB84プロトコルを提案した。\n1991年、Artur Ekertが量子もつれを用いるE91プロトコルを提案した。\n2017年、中国の量子科学実験衛星「墨子号」を用いた衛星と地上局の間の量子鍵配送が報告された。",
+    "advantages": [
+      "安全性が計算量の仮定ではなく物理法則に基づく",
+      "盗聴を検知できる"
+    ],
+    "disadvantages": [
+      "専用のハードウェアと通信路が必要で、導入コストが大きい",
+      "光ファイバーでの通信距離が限られ、長距離では中継ノードを信頼する必要がある",
+      "通信相手の認証は別の仕組みに依存する"
+    ],
+    "comparisons": [
+      {
+        "slug": "post-quantum-cryptography",
+        "note": "量子鍵配送が量子力学の性質を使い専用設備で鍵を共有するのに対し、耐量子暗号は既存のコンピュータとネットワーク上でソフトウェアとして動作する"
+      }
+    ],
+    "relatedTerms": ["post-quantum-cryptography", "shor-algorithm"],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Quantum cryptography: Public key distribution and coin tossing",
+        "url": "https://doi.org/10.1016/j.tcs.2014.05.025"
+      },
+      {
+        "type": "Official Website",
+        "label": "Quantum Key Distribution (QKD) and Quantum Cryptography (QC) - NSA",
+        "url": "https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/"
+      }
+    ]
+  },
+  {
+    "slug": "shor-algorithm",
+    "name": "Shorのアルゴリズム",
+    "aliases": ["Shor's Algorithm", "ショアのアルゴリズム"],
+    "tagline": "量子コンピュータで素因数分解と離散対数問題を多項式時間で解くアルゴリズム",
+    "category": "技術",
+    "tags": ["量子コンピューティング", "暗号"],
+    "plainSummary": "量子コンピュータを使って、大きな数の素因数分解を短時間で行う方法。現在広く使われているRSA暗号などを解読できる。",
+    "summary": "Shorのアルゴリズムとは、Peter Shorが発表した、量子コンピュータ上で整数の素因数分解と離散対数問題を多項式時間で解くアルゴリズム。\n素因数分解を、ある関数の周期を求める問題に帰着させ、その周期を量子フーリエ変換で求めることで、古典コンピュータで知られている最良のアルゴリズムより指数関数的に高速な計算を実現する。\nRSA暗号は素因数分解、楕円曲線暗号やDiffie-Hellman鍵交換は離散対数問題の困難性に依存しているため、十分な規模の誤り耐性量子コンピュータが実現すると、これらの公開鍵暗号は解読される。\nこの脅威が、耐量子暗号の研究と標準化が進められている主な理由となっている。",
+    "history": "1994年、Peter Shorが国際会議FOCSで発表した。\n2001年、IBMの研究チームが7量子ビットの核磁気共鳴(NMR)量子コンピュータで15の素因数分解を実証した。\n2019年、Craig GidneyとMartin Ekeråが、2,048ビットのRSA暗号の解読に約2,000万物理量子ビットで約8時間を要するという見積もりを発表した。2025年には、Gidneyが100万物理量子ビット未満・1週間未満で解読できるとする改良版の見積もりを発表した。",
+    "disadvantages": [
+      "実行には大規模な誤り耐性量子コンピュータが必要で、暗号の解読に必要な規模は実現していない"
+    ],
+    "comparisons": [
+      {
+        "slug": "grover-algorithm",
+        "note": "Shorのアルゴリズムが公開鍵暗号の根拠となる問題を指数関数的に高速に解くのに対し、Groverのアルゴリズムによる高速化は平方根程度で、共通鍵暗号は鍵長を伸ばして対処できる"
+      }
+    ],
+    "relatedTerms": [
+      "rsa-cryptography",
+      "elliptic-curve-cryptography",
+      "post-quantum-cryptography",
+      "grover-algorithm"
+    ],
+    "faq": [
+      {
+        "question": "今の量子コンピュータでRSA暗号は解読できるのか？",
+        "answer": "現時点では、実用的な鍵長のRSA暗号を解読できる規模の誤り耐性量子コンピュータは実現していない。"
+      }
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+        "url": "https://arxiv.org/abs/quant-ph/9508027"
+      },
+      {
+        "type": "Research Paper",
+        "label": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+        "url": "https://arxiv.org/abs/1905.09749"
+      }
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "grover-algorithm",
+    "name": "Groverのアルゴリズム",
+    "aliases": ["Grover's Algorithm", "グローバーのアルゴリズム"],
+    "tagline": "量子コンピュータで、構造のない探索問題を平方根程度の回数で解くアルゴリズム",
+    "category": "技術",
+    "tags": ["量子コンピューティング", "暗号"],
+    "plainSummary": "量子コンピュータを使って、たくさんの候補から正解を探す作業を速くする方法。共通鍵暗号の鍵探しも速くなるが、鍵を長くすれば対策できる。",
+    "summary": "Groverのアルゴリズムとは、Lov Groverが発表した、N個の候補から条件を満たすものを探す問題を、古典コンピュータのO(N)回に対しO(√N)回の問い合わせで解く量子アルゴリズム。\n暗号の文脈では、共通鍵暗号の鍵の総当たり探索やハッシュ関数の原像探索を高速化するため、実効的な安全性をビット数で半分程度に下げるとされる。\nただし高速化は平方根程度にとどまり、この上限は量子アルゴリズムで改善できないことが証明されている。また計算を並列化しにくいため、AES-256のように鍵長を伸ばすことで対処できると考えられている。",
+    "history": "1996年、Lov Groverが国際会議STOCで発表した。\n1997年、Bennett・Bernstein・Brassard・Vaziraniが、構造のない探索問題では平方根程度の高速化が量子アルゴリズムの上限であることを示した。",
+    "comparisons": [
+      {
+        "slug": "shor-algorithm",
+        "note": "Shorのアルゴリズムが公開鍵暗号を根本的に破るのに対し、Groverのアルゴリズムの影響は、共通鍵暗号やハッシュ関数の安全性をビット数で半分程度へ下げるだけにとどまる"
+      }
+    ],
+    "relatedTerms": [
+      "aes",
+      "shor-algorithm",
+      "hash-based-signature",
+      "post-quantum-cryptography"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "A fast quantum mechanical algorithm for database search",
+        "url": "https://arxiv.org/abs/quant-ph/9605043"
+      }
+    ]
   }
 ]
