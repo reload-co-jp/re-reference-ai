@@ -24078,7 +24078,11 @@
         "note": "サイドチャネル攻撃で得られる処理時間などの情報は、メンバーシップ推論攻撃における会員/非会員の判別材料として利用されることがある"
       }
     ],
-    "relatedTerms": ["model-extraction", "membership-inference"],
+    "relatedTerms": [
+      "model-extraction",
+      "membership-inference",
+      "post-quantum-cryptography"
+    ],
     "faq": [
       {
         "question": "機械学習モデルに対するサイドチャネル攻撃の例は？",
@@ -26371,7 +26375,7 @@
     "aliases": ["Homomorphic Encryption", "準同型暗号"],
     "tagline": "データを暗号化したまま計算し、復号後に平文で計算した場合と同じ結果を得られる暗号方式",
     "category": "技術",
-    "tags": ["プライバシー", "セキュリティ"],
+    "tags": ["プライバシー", "セキュリティ", "暗号"],
     "plainSummary": "データを暗号化したまま計算できる技術。計算結果を復号すると、元のデータで計算したのと同じ答えになる。",
     "summary": "同型暗号(Homomorphic Encryption)とは、データを暗号化した状態のまま加算や乗算などの演算ができ、その暗号化されたままの計算結果を復号すると、平文のまま計算した場合と同じ結果が得られる暗号方式。\n加算のみ、あるいは乗算のみといった限定的な演算のみ可能な部分準同型暗号と、任意の演算を組み合わせられる完全準同型暗号(Fully Homomorphic Encryption, FHE)に分類される。\n機械学習の文脈では、機密性の高いデータをクラウド上のモデルに送信して推論させる際、データを復号せずに計算できるため、プライバシーを保護しながらAIサービスを利用する手段として研究されている。",
     "history": "1978年、RivestらがRSA暗号の考案とあわせて、暗号化したまま演算するという「準同型暗号」の概念を提唱。\n2009年、Craig Gentryが博士論文で初めて実用可能な完全準同型暗号(FHE)の構成法を発表し、任意の演算を暗号化したまま行える方式を実現した。",
@@ -26396,7 +26400,8 @@
     "relatedTerms": [
       "differential-privacy",
       "privacy-preserving-learning",
-      "responsible-ai"
+      "responsible-ai",
+      "post-quantum-cryptography"
     ],
     "references": [
       {
@@ -31535,5 +31540,78 @@
         "url": "https://ghuntley.com/ralph/"
       }
     ]
+  },
+  {
+    "slug": "post-quantum-cryptography",
+    "name": "耐量子暗号",
+    "aliases": [
+      "PQC",
+      "Post-Quantum Cryptography",
+      "ポスト量子暗号",
+      "量子耐性暗号"
+    ],
+    "tagline": "大規模な量子コンピュータが実用化されても安全性を保てるよう設計された、従来型コンピュータ上で動く公開鍵暗号",
+    "category": "技術",
+    "tags": ["セキュリティ", "暗号"],
+    "plainSummary": "将来の量子コンピュータでも解読されにくいように作られた新しい暗号。今あるパソコンやスマートフォンでそのまま使える。",
+    "summary": "耐量子暗号(Post-Quantum Cryptography, PQC)とは、大規模な量子コンピュータが実現しても解読されないことを目指して設計された暗号方式の総称で、主に公開鍵暗号(鍵交換・鍵カプセル化とデジタル署名)を対象とする。\n現在広く使われているRSA暗号や楕円曲線暗号は、素因数分解や離散対数問題が古典コンピュータでは現実的な時間で解けないことを安全性の根拠としているが、量子コンピュータ上で動くShorのアルゴリズムを使うとこれらの問題を多項式時間で解けることが知られている。\n耐量子暗号は、格子問題・ハッシュ関数・符号理論・多変数多項式などに基づき、量子コンピュータでも多項式時間で解く方法が知られていない数学的問題を安全性の根拠とする。\n量子力学の性質そのものを使って鍵を共有する量子鍵配送(QKD)とは異なり、既存のコンピュータとネットワーク上でソフトウェアとして実装できる点が特徴。\n暗号化された通信を今のうちに収集しておき、将来量子コンピュータで解読する「Harvest Now, Decrypt Later」型の攻撃が懸念されているため、量子コンピュータの実用化を待たずに移行を進める動きが広がっている。",
+    "background": "Shorのアルゴリズムにより、量子コンピュータがRSA暗号や楕円曲線暗号を破れることは1990年代から理論的に知られていた。\n共通鍵暗号やハッシュ関数については、Groverのアルゴリズムによって総当たり探索が高速化されるものの、鍵長や出力長を大きくすることで対処できるとされる。\nそのため、量子コンピュータの影響が特に大きい公開鍵暗号を置き換える方式として、耐量子暗号の研究と標準化が進められてきた。",
+    "history": "1994年、Peter Shorが量子コンピュータで素因数分解と離散対数問題を多項式時間で解くアルゴリズムを発表し、公開鍵暗号への脅威が認識された。\n2006年、耐量子暗号を扱う国際会議PQCryptoが初めて開催された。\n2016年、米国国立標準技術研究所(NIST)が耐量子暗号の標準化プロジェクトで公募を開始した。\n2022年、NISTが鍵カプセル化方式としてCRYSTALS-Kyber、署名方式としてCRYSTALS-Dilithium・FALCON・SPHINCS+を標準化対象に選定した。同年、候補の1つだった同種写像ベースのSIKEについて、古典コンピュータで短時間に秘密鍵を復元する攻撃が発表された。\n2024年、NISTがML-KEM(FIPS 203)・ML-DSA(FIPS 204)・SLH-DSA(FIPS 205)を正式な標準として公開した。",
+    "architecture": "主な方式は安全性の根拠となる数学的問題によって分類される。\n格子ベース暗号: 格子上の最短ベクトル問題やLWE(Learning With Errors)問題を根拠とする。ML-KEM・ML-DSAが該当し、性能と鍵サイズのバランスがよい。\nハッシュベース署名: ハッシュ関数の安全性のみを根拠とする。SLH-DSAが該当し、安全性の前提が少ない反面、署名サイズが大きい。\n符号ベース暗号: 誤り訂正符号の復号問題を根拠とする。Classic McElieceやHQCが該当する。\n多変数多項式暗号: 多変数の連立二次方程式を解く問題の困難性を根拠とする。",
+    "advantages": [
+      "既存のコンピュータやネットワーク機器上でソフトウェアとして実装でき、専用の量子通信設備を必要としない",
+      "NISTによる標準化が進んでおり、TLSやSSHなど既存のプロトコルへの組み込みが始まっている",
+      "従来の暗号と組み合わせるハイブリッド方式を採ることで、移行期の安全性を確保しやすい"
+    ],
+    "disadvantages": [
+      "多くの方式で、公開鍵・暗号文・署名のサイズがRSA暗号や楕円曲線暗号より大きくなる",
+      "登場から日の浅い方式が多く、SIKEのように標準化候補に選ばれた後で解読法の見つかった例もある",
+      "既存システムの暗号を洗い出して置き換える移行作業に、大きなコストと時間がかかる"
+    ],
+    "comparisons": [
+      {
+        "slug": "homomorphic-encryption",
+        "note": "同型暗号が暗号化したまま計算できる機能を提供する方式なのに対し、耐量子暗号は量子コンピュータによる解読への耐性を目的とする。現在の主要な完全準同型暗号は格子問題に基づくため、耐量子性も備えるとされる"
+      }
+    ],
+    "relatedTerms": ["homomorphic-encryption", "side-channel-attack"],
+    "faq": [
+      {
+        "question": "量子コンピュータはすでに今の暗号を破れるのか？",
+        "answer": "現時点では、RSA暗号や楕円曲線暗号を実用的な鍵長で解読できる規模の量子コンピュータは実現していない。ただし、収集した暗号文を将来解読される恐れがあるため、長期間の秘匿が必要なデータから移行を進めることが推奨されている。"
+      },
+      {
+        "question": "AESなどの共通鍵暗号も置き換えが必要か？",
+        "answer": "共通鍵暗号はGroverのアルゴリズムによって総当たり探索が高速化されるが、鍵長を256ビットにするなどの対策で安全性を保てるとされ、公開鍵暗号ほど抜本的な置き換えは必要ないと考えられている。"
+      }
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "Post-Quantum Cryptography - NIST CSRC",
+        "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+      },
+      {
+        "type": "Specification",
+        "label": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "type": "Specification",
+        "label": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/204/final"
+      },
+      {
+        "type": "Specification",
+        "label": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "url": "https://csrc.nist.gov/pubs/fips/205/final"
+      },
+      {
+        "type": "Research Paper",
+        "label": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+        "url": "https://arxiv.org/abs/quant-ph/9508027"
+      }
+    ],
+    "updatedAt": "2026-12-11"
   }
 ]
