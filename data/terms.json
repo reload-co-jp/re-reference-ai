@@ -24546,7 +24546,13 @@
     "category": "技術",
     "tags": ["コード生成", "生成AI"],
     "summary": "コード生成とは、自然言語による指示や既存のコード文脈をもとに、LLMなどがソースコードを自動的に生成するタスクを指す。\n関数やクラスの実装補完、テストコードの生成、他言語への変換、バグ修正案の提示など幅広い用途で利用される。\nGitHub CopilotやCursor、Codexといったコーディング支援ツール・エージェントは、このコード生成能力を中核機能として組み込んでいる。\n生成コードの品質は、HumanEvalやSWE-benchといったベンチマークで評価されることが多い。",
-    "relatedTerms": ["coding-agent", "github-copilot", "codex", "humaneval"],
+    "relatedTerms": [
+      "coding-agent",
+      "github-copilot",
+      "codex",
+      "humaneval",
+      "property-based-testing"
+    ],
     "comparisons": [
       {
         "slug": "coding-agent",
@@ -32316,7 +32322,8 @@
       "automated-theorem-proving",
       "isabelle",
       "rocq",
-      "lean"
+      "lean",
+      "property-based-testing"
     ],
     "references": [
       {
@@ -32454,7 +32461,8 @@
       "lean",
       "isabelle",
       "dependent-type",
-      "formal-verification"
+      "formal-verification",
+      "ocaml"
     ],
     "references": [
       {
@@ -32664,5 +32672,109 @@
       }
     ],
     "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "ocaml",
+    "name": "OCaml",
+    "aliases": ["Objective Caml"],
+    "tagline": "強力な型推論と高速なネイティブコード生成を備えた、ML系の関数型プログラミング言語",
+    "category": "技術",
+    "tags": ["定理証明", "開発ツール"],
+    "plainSummary": "型のミスをプログラムを動かす前に見つけてくれる関数型言語。定理証明支援系やプログラム解析ツールなど、正しさが重視されるソフトウェアの実装に使われている。",
+    "summary": "OCamlは、フランス国立情報学自動制御研究所(INRIA)で開発された、ML(Meta Language)系の関数型プログラミング言語。\nHindley-Milner型推論に基づく静的型付けを持ち、型注釈をほとんど書かなくてもコンパイル時に型の誤りを検出できる。代数的データ型とパターンマッチ、強力なモジュールシステム(ファンクタ)を備え、関数型を基本としつつ命令型やオブジェクト指向の書き方も使える。ネイティブコードコンパイラが生成する実行ファイルは高速に動作する。\n構文木を扱うコンパイラや静的解析器の実装に向いており、定理証明支援系Rocq(旧称Coq)の実装言語であるほか、Rocqで証明したプログラムの抽出先言語としても使われる。\n2022年のOCaml 5.0ではマルチコア対応の並列実行と、エフェクトハンドラが導入された。",
+    "history": "1996年、INRIAのXavier Leroyらが、Caml系の言語にオブジェクト指向機能を加えたObjective Camlを公開した。\nCamlは、1970年代に定理証明系LCFのメタ言語として生まれたMLの流れを汲む言語で、1980年代後半からINRIAで開発されていた。\n2011年、正式名称がObjective CamlからOCamlに改められた。\n2022年、マルチコア対応の実行時システムとエフェクトハンドラを導入したOCaml 5.0がリリースされた。",
+    "codeExamples": [
+      {
+        "title": "代数的データ型とパターンマッチ",
+        "language": "ocaml",
+        "code": "type shape =\n  | Circle of float\n  | Rect of float * float\n\nlet area = function\n  | Circle r -> 3.14159 *. r *. r\n  | Rect (w, h) -> w *. h\n\nlet () = Printf.printf \"%f\\n\" (area (Rect (2.0, 3.0)))"
+      }
+    ],
+    "advantages": [
+      "型推論により、型注釈を省略しつつコンパイル時に多くの誤りを検出できる",
+      "代数的データ型とパターンマッチにより、構文木などの木構造を簡潔に扱える",
+      "ネイティブコードにコンパイルされ、関数型言語の中でも高速に動作する"
+    ],
+    "disadvantages": [
+      "PythonやJavaScriptと比べて利用者が少なく、ライブラリや学習資料が限られる",
+      "OCaml 4系以前はマルチコアによる並列実行に対応していなかった"
+    ],
+    "relatedTerms": [
+      "rocq",
+      "formal-verification",
+      "proof-assistant",
+      "lean",
+      "property-based-testing"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "OCaml",
+        "url": "https://ocaml.org/"
+      },
+      {
+        "type": "GitHub",
+        "label": "ocaml/ocaml",
+        "url": "https://github.com/ocaml/ocaml"
+      }
+    ],
+    "updatedAt": "2026-12-14"
+  },
+  {
+    "slug": "property-based-testing",
+    "name": "プロパティベーステスト",
+    "aliases": ["Property-Based Testing", "PBT"],
+    "tagline": "プログラムが満たすべき性質を記述し、ランダムに生成した大量の入力でその性質を検証するテスト手法",
+    "category": "技術",
+    "tags": ["信頼性", "コード生成", "評価"],
+    "plainSummary": "「どんな入力でもこの条件は成り立つはず」というルールを書いておき、コンピュータに大量のテストデータを自動で作らせて確かめるテストのやり方。",
+    "summary": "プロパティベーステストは、個々の入力と期待値の組を書く例示ベースのテストに代えて、プログラムが満たすべき性質(プロパティ)を記述し、テストフレームワークが自動生成した多数の入力でその性質を検証するテスト手法。\n例えば「リストを2回反転すると元に戻る」「エンコードしてからデコードすると元の値になる」といった性質を書くと、フレームワークがランダムな入力を生成して性質が破れる反例を探す。反例が見つかると、性質を破ったまま入力をより小さく単純なものへ縮め(シュリンキング)、原因を特定しやすい最小に近い反例を報告する。\n代表的な実装に、HaskellのQuickCheck、PythonのHypothesis、JavaScript/TypeScriptのfast-checkがある。\nAI分野では、LLMが生成したコードを検証する手段として使われる。個別のテストケースでは見落としやすい境界条件の誤りを検出できるほか、LLM自身にプロパティを書かせる研究も行われている。",
+    "history": "2000年、Koen ClaessenとJohn HughesがHaskell向けのテストツールQuickCheckを論文「QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs」(ICFP 2000)で発表した。\nその後、QuickCheckの考え方は多くの言語に移植され、PythonのHypothesisやJavaScriptのfast-checkなどが開発された。",
+    "codeExamples": [
+      {
+        "title": "Hypothesisでソート関数の性質を検証する",
+        "language": "python",
+        "code": "from hypothesis import given, strategies as st\n\n@given(st.lists(st.integers()))\ndef test_sort_is_idempotent(xs):\n    assert sorted(sorted(xs)) == sorted(xs)\n\n@given(st.lists(st.integers()))\ndef test_sort_preserves_length(xs):\n    assert len(sorted(xs)) == len(xs)"
+      }
+    ],
+    "advantages": [
+      "開発者が想定していなかった入力を自動生成し、境界条件の誤りを検出できる",
+      "シュリンキングにより、デバッグしやすい小さな反例が得られる",
+      "LLMが生成したコードの正しさを、個別のテストケースより広い入力で確認できる"
+    ],
+    "disadvantages": [
+      "検証に値する性質を見つけて記述するには、仕様への理解と慣れが必要になる",
+      "ランダムな入力に基づくため、性質を満たすことの証明にはならず、まれな条件でしか起きない誤りを見逃しうる"
+    ],
+    "comparisons": [
+      {
+        "slug": "formal-verification",
+        "note": "形式検証が全ての入力について性質が成り立つことを数学的に証明するのに対し、プロパティベーステストは多数の入力を試して反例を探すため、証明にはならないが導入しやすい"
+      }
+    ],
+    "relatedTerms": [
+      "formal-verification",
+      "code-generation",
+      "adversarial-testing",
+      "ocaml"
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs",
+        "url": "https://doi.org/10.1145/351240.351266"
+      },
+      {
+        "type": "Documentation",
+        "label": "Hypothesis",
+        "url": "https://hypothesis.readthedocs.io/"
+      },
+      {
+        "type": "GitHub",
+        "label": "dubzzz/fast-check",
+        "url": "https://github.com/dubzzz/fast-check"
+      }
+    ],
+    "updatedAt": "2026-12-14"
   }
 ]
