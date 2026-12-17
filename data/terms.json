@@ -32323,7 +32323,8 @@
       "isabelle",
       "rocq",
       "lean",
-      "property-based-testing"
+      "property-based-testing",
+      "tla-plus"
     ],
     "references": [
       {
@@ -32756,7 +32757,8 @@
       "formal-verification",
       "code-generation",
       "adversarial-testing",
-      "ocaml"
+      "ocaml",
+      "tla-plus"
     ],
     "references": [
       {
@@ -32776,5 +32778,75 @@
       }
     ],
     "updatedAt": "2026-12-14"
+  },
+  {
+    "slug": "tla-plus",
+    "name": "TLA+",
+    "aliases": [
+      "Temporal Logic of Actions",
+      "TLA Plus"
+    ],
+    "tagline": "並行システムや分散システムの設計を数学的に記述し、モデル検査で検証するための形式仕様記述言語",
+    "category": "技術",
+    "tags": [
+      "定理証明",
+      "信頼性"
+    ],
+    "plainSummary": "プログラムを書く前に、システムの動きを数式で書き表し、ありうる全ての動きの中に設計ミスがないかをコンピュータに調べさせるための言語。",
+    "summary": "TLA+は、Leslie Lamportが考案した形式仕様記述言語。時相論理の一種であるTLA(Temporal Logic of Actions)と集合論を土台に、システムの状態と、状態がどう変化しうるかを数学的に記述する。\n実装コードではなく設計そのものを記述対象とし、初期状態(Init)と状態遷移(Next)の組でシステムの振る舞いを定義する。そのうえで「常に成り立つべき性質(不変条件)」や「いずれ必ず起きるべき性質(活性)」を書き、仕様がそれらを満たすかを検証する。\n検証には、状態空間を網羅的に探索するモデル検査器TLC、SMTソルバーを用いる記号的モデル検査器Apalache、定理証明を支援するTLAPS(TLA+ Proof System)などのツールを使う。擬似コードに近い記法で書けるPlusCalというアルゴリズム記述言語もあり、TLA+に変換して検証できる。\n分散合意プロトコル、データベースのレプリケーション、並行アルゴリズムなど、テストでは再現しにくいタイミング依存の不具合が起こりうる設計の検証に適する。Amazon Web Servicesが自社サービスの設計検証に用いた事例が広く知られる。\nAI分野では、LLMにTLA+仕様を書かせたり、仕様から実装コードを生成させたりする研究が進んでいる。",
+    "history": "1994年、Leslie Lamportが論文「The Temporal Logic of Actions」でTLAを発表し、その後TLAを基に仕様記述言語TLA+を設計した。\n2002年、LamportがTLA+の解説書『Specifying Systems』を出版した。同時期にモデル検査器TLCが開発されている。\n2015年、Amazon Web Servicesのエンジニアが論文「How Amazon Web Services Uses Formal Methods」で、TLA+による設計検証の事例を報告した。\n2023年、Linux Foundation傘下にTLA+ Foundationが設立された。",
+    "codeExamples": [
+      {
+        "title": "0から3まで増えるカウンタの仕様",
+        "language": "tla",
+        "code": "---- MODULE Counter ----\nEXTENDS Naturals\n\nVARIABLE x\n\nInit == x = 0\n\nNext == x < 3 /\\ x' = x + 1\n\nSpec == Init /\\ [][Next]_x\n\n\\* 不変条件: xは常に0以上3以下\nTypeOK == x \\in 0..3\n===="
+      }
+    ],
+    "advantages": [
+      "実装前の設計段階で、並行処理や障害時のタイミングに起因する不具合を発見できる",
+      "TLCによるモデル検査は自動で実行でき、性質が破れた場合は違反に至る具体的な実行経路を反例として示す",
+      "実装言語に依存しないため、仕様をチーム内で設計を議論する共通の文書として使える"
+    ],
+    "disadvantages": [
+      "集合論や時相論理の考え方に慣れる必要があり、習得に時間がかかる",
+      "モデル検査は有限の状態空間しか扱えないため、パラメータを小さく制限して検証するのが一般的で、全ての規模で正しいことの保証にはならない",
+      "検証対象は仕様であり、実装コードが仕様どおりであることは別途確かめる必要がある"
+    ],
+    "comparisons": [
+      {
+        "slug": "lean",
+        "note": "Leanが定理証明支援系として対話的に数学的な証明を構築するのに対し、TLA+は主にモデル検査による自動検証で設計の誤りを見つけることに重点を置く"
+      },
+      {
+        "slug": "property-based-testing",
+        "note": "プロパティベーステストが実装コードにランダムな入力を与えて性質を確かめるのに対し、TLA+は設計レベルの仕様について、制限した範囲内の全状態を網羅的に検証する"
+      }
+    ],
+    "relatedTerms": [
+      "formal-verification",
+      "proof-assistant",
+      "automated-theorem-proving",
+      "property-based-testing",
+      "lean",
+      "isabelle"
+    ],
+    "references": [
+      {
+        "type": "Official Website",
+        "label": "The TLA+ Home Page",
+        "url": "https://lamport.azurewebsites.net/tla/tla.html"
+      },
+      {
+        "type": "GitHub",
+        "label": "tlaplus/tlaplus",
+        "url": "https://github.com/tlaplus/tlaplus"
+      },
+      {
+        "type": "Research Paper",
+        "label": "How Amazon Web Services Uses Formal Methods",
+        "url": "https://doi.org/10.1145/2699417"
+      }
+    ],
+    "updatedAt": "2026-12-17"
   }
 ]
