@@ -3359,7 +3359,8 @@
       "milvus",
       "qdrant",
       "chroma",
-      "pgvector"
+      "pgvector",
+      "cap-theorem"
     ],
     "faq": [
       {
@@ -21902,7 +21903,8 @@
       "hnsw",
       "embedding",
       "weaviate",
-      "qdrant"
+      "qdrant",
+      "cap-theorem"
     ],
     "codeExamples": [
       {
@@ -24614,7 +24616,13 @@
       "サービス間通信の分だけレイテンシやネットワーク障害への対応が必要になり、システム全体の複雑性が増す",
       "分散したサービスをまたぐ処理のトレーシングやデバッグが、モノリシック構成に比べて難しくなる"
     ],
-    "relatedTerms": ["llm-gateway", "model-router", "opentelemetry", "llmops"],
+    "relatedTerms": [
+      "llm-gateway",
+      "model-router",
+      "opentelemetry",
+      "llmops",
+      "cap-theorem"
+    ],
     "comparisons": [
       {
         "slug": "llm-gateway",
@@ -42892,5 +42900,76 @@
       }
     ],
     "updatedAt": "2026-12-22"
+  },
+  {
+    "slug": "cap-theorem",
+    "name": "CAP定理",
+    "aliases": [
+      "CAP Theorem",
+      "ブリュワーの定理",
+      "Brewer's Theorem"
+    ],
+    "tagline": "分散システムでは、ネットワーク分断時に一貫性と可用性を両立できないことを示す定理",
+    "category": "インフラ",
+    "tags": [
+      "インフラ",
+      "分散処理"
+    ],
+    "plainSummary": "複数のサーバーでデータを持つとき、サーバー間の通信が切れたら「常に最新の値を返す」か「応答を返し続ける」のどちらかを諦めるしかない、という法則。",
+    "summary": "CAP定理は、データを複数のノードで共有する分散システムの限界を示す定理。一貫性(Consistency)、可用性(Availability)、分断耐性(Partition tolerance)の3つを、同時にすべて保証できない。\n一貫性は、どのノードから読んでも最新の書き込み結果が見える性質で、厳密には線形化可能性を指す。可用性は、故障していないノードが受けた要求に、エラーではない応答を返す性質。分断耐性は、ノード間の通信が失われても動作を続ける性質を指す。\n「3つから2つを選ぶ」と説明されることが多いものの、ネットワークの分断は設計で排除できない。そのため実際の選択は、分断が起きたときに一貫性と可用性のどちらを優先するかになる。分断が起きていない間は、両方を提供できる。",
+    "background": "1台のデータベースで処理しきれない規模のサービスでは、データを複数のノードに複製して配置する。\n複製の間で通信が途絶えると、更新を受け付ければ値が食い違い、食い違いを避けるには応答を止める必要がある。CAP定理は、この設計上の制約を明確にした。",
+    "history": "1998年秋、Eric Brewerが着想し、1999年に論文で発表した。\n2000年7月、BrewerがACMのシンポジウムPODCの基調講演で取り上げ、広く知られるようになった。\n2002年、Seth GilbertとNancy Lynchが、非同期ネットワークのモデルでこの予想を証明した。\n2012年、Brewerが解説記事を発表し、「3つから2つを選ぶ」という表現は誤解を招くと述べた。",
+    "architecture": "分断時の振る舞いによって、システムは大きく2つに分類される。\nCP型は一貫性を優先し、最新の値を保証できないノードはエラーを返すか応答を待たせる。過半数のノードの合意を必要とするetcdやZooKeeperが代表例。\nAP型は可用性を優先し、古い値を返す可能性を受け入れて応答を続ける。分断の解消後に差分を調停し、最終的に値を一致させる結果整合性と組み合わせることが多い。Apache Cassandraが代表例で、要求ごとに一貫性の水準を調整できる。",
+    "advantages": [
+      "分断時に一貫性と可用性のどちらを優先するかを、要件として明示的に議論できる",
+      "分散データベースの特性を大まかに把握し、用途に合う製品を絞り込む手がかりになる"
+    ],
+    "disadvantages": [
+      "分断が起きていないときの、遅延と一貫性のトレードオフを扱わない",
+      "一貫性と可用性の定義が厳密なため、設定で挙動が変わる実際の製品をCPとAPに二分しにくい"
+    ],
+    "comparisons": [
+      {
+        "slug": "microservice",
+        "note": "マイクロサービスはサービスごとにデータを分けて持つ構成が多く、サービス間のデータの整合を設計する際にCAP定理の考え方が役立つ"
+      },
+      {
+        "slug": "milvus",
+        "note": "Milvusは分散型のベクトルデータベースで、検索時の一貫性の水準を選択できる"
+      }
+    ],
+    "relatedTerms": [
+      "microservice",
+      "vector-database",
+      "milvus",
+      "distributed-learning"
+    ],
+    "faq": [
+      {
+        "question": "CA型の分散システムは作れる？",
+        "answer": "ネットワークの分断が起こりうる環境では、分断耐性を捨てる選択は現実的でない。\n単一ノードのデータベースをCA型と呼ぶ場合もあるものの、ノード間の通信がないため、CAP定理が想定する分散システムにはあたらない。"
+      },
+      {
+        "question": "ACIDの一貫性とは同じ意味？",
+        "answer": "異なる。ACIDの一貫性は、トランザクションの前後でデータが制約を満たすことを指す。\nCAP定理の一貫性は、複製されたデータが1つであるかのように最新の値を読めることを指す。"
+      },
+      {
+        "question": "PACELCとの違いは？",
+        "answer": "PACELCは、Daniel Abadiが提唱したCAP定理の拡張。\n分断時の可用性と一貫性の選択に加え、平常時にも遅延と一貫性のトレードオフがあることを示す。"
+      }
+    ],
+    "references": [
+      {
+        "type": "Research Paper",
+        "label": "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services",
+        "url": "https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf"
+      },
+      {
+        "type": "Blog",
+        "label": "CAP Twelve Years Later: How the \"Rules\" Have Changed",
+        "url": "https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/"
+      }
+    ],
+    "updatedAt": "2026-12-24"
   }
 ]
